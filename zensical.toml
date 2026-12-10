@@ -1,12 +1,16 @@
 [project]
 site_name = "Solo-Bots Documentation"
-site_description = "A new project generated from the default template project."
+site_description = "Documentation for the SoloBots robot software and the solo command line tool."
 site_author = "Stella Alice Schlotter"
 
 # The site_url is the canonical URL for your site. When building online
 # documentation you should set this.
 # Read more: https://zensical.org/docs/setup/basics/#site_url
-#site_url = "https://www.example.com/"
+site_url = "https://solobots.github.io/solo-docs/"
+repo_url = "https://github.com/SoloBots/solo-docs"
+repo_name = "SoloBots/solo-docs"
+edit_uri = "edit/main/docs/"
+copyright = "Copyright &copy; 2026 SoloBots"
 
 
 # Zensical supports both implicit navigation and explicitly defined navigation.
@@ -17,12 +21,23 @@ site_author = "Stella Alice Schlotter"
 #
 # Read more: https://zensical.org/docs/setup/navigation/
 nav = [
-  {"Home" = [
-    { "Welcome" = "index.md" },
-    { "Getting Started" = [
-      {"Intial Setup" = "setup/setup.md"},
+  { "Home" = "index.md" },
+  { "Getting started" = "getting-started/index.md" },
+  { "solo-cli" = [
+    "solo-cli/index.md",
+    "solo-cli/installation.md",
+    { "Guides" = [
+      "solo-cli/init.md",
+      "solo-cli/robot.md",
+      "solo-cli/interactive.md",
+      "solo-cli/gamecontroller.md",
     ]},
-  ]}
+    { "Reference" = [
+      "solo-cli/commands.md",
+      "solo-cli/configuration.md",
+    ]},
+    "solo-cli/development.md",
+  ]},
 ]
 
 # With the "extra_css" option you can add your own CSS styling to customize
@@ -33,7 +48,7 @@ nav = [
 #
 # Read more: https://zensical.org/docs/customization/#additional-css
 #
-#extra_css = ["stylesheets/extra.css"]
+extra_css = ["stylesheets/extra.css"]
 
 # With the `extra_javascript` option you can add your own JavaScript to your
 # project to customize the behavior according to your needs.
@@ -98,13 +113,13 @@ features = [
     # will generate an edit button for the page. This works for common
     # repository hosting services.
     # https://zensical.org/docs/setup/repository/#content-actions
-    #"content.action.edit",
+    "content.action.edit",
 
     # If you have a repository configured and turn on this feature, Zensical
     # will generate a button that allows the user to view the Markdown
     # code for the current page.
     # https://zensical.org/docs/setup/repository/#content-actions
-    #"content.action.view",
+    "content.action.view",
 
     # Code annotations allow you to add an icon with a tooltip to your
     # code blocks to provide explanations at crucial points.
@@ -171,7 +186,7 @@ features = [
     # In order to provide a better user experience on slow connections when
     # using instant navigation, a progress indicator can be enabled.
     # https://zensical.org/docs/setup/navigation/#progress-indicator
-    #"navigation.instant.progress",
+    "navigation.instant.progress",
 
     # When navigation paths are activated, a breadcrumb navigation is rendered
     # above the title of each page
@@ -181,7 +196,7 @@ features = [
     # When pruning is enabled, only the visible navigation items are included
     # in the rendered HTML, reducing the size of the built site by 33% or more.
     # https://zensical.org/docs/setup/navigation/#navigation-pruning
-    #"navigation.prune",
+    "navigation.prune",
 
     # When sections are enabled, top-level sections are rendered as groups in
     # the sidebar for viewports above 1220px, but remain as-is on mobile.
@@ -241,8 +256,9 @@ features = [
 # - https://zensical.org/docs/setup/logo-and-icons
 # - https://github.com/zensical/ui/tree/master/dist/.icons
 # ----------------------------------------------------------------------------
-#[project.theme.icon]
-#logo = "lucide/smile"
+[project.theme.icon]
+logo = "lucide/bot"
+repo = "fontawesome/brands/github"
 
 # ----------------------------------------------------------------------------
 # In the "font" subsection you can configure the fonts used. By default, fonts
@@ -250,9 +266,9 @@ features = [
 # of suitably licensed fonts. There are options for a normal text font and for
 # a monospaced font used in code blocks.
 # ----------------------------------------------------------------------------
-#[project.theme.font]
-#text = "Inter"
-#code = "Jetbrains Mono"
+[project.theme.font]
+text = "Inter"
+code = "JetBrains Mono"
 
 # ----------------------------------------------------------------------------
 # In the "palette" subsection you can configure options for the color scheme.
@@ -280,9 +296,10 @@ toggle.name = "Switch to light mode"
 # ----------------------------------------------------------------------------
 # The "extra" section contains miscellaneous settings.
 # ----------------------------------------------------------------------------
-#[[project.extra.social]]
-#icon = "fontawesome/brands/github"
-#link = "https://github.com/user/repo"
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/SoloBots"
+name = "SoloBots on GitHub"
 
 # ----------------------------------------------------------------------------
 # In this section you can configure the Markdown extensions that are used when
