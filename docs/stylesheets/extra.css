@@ -1,0 +1,27 @@
+/* Card grids: lift slightly on hover */
+.md-typeset .grid.cards > ul > li {
+  transition: transform 125ms, box-shadow 125ms, border-color 125ms;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-2px);
+}
+
+/* Larger icons in the home page cards */
+.md-typeset .grid.cards .lg {
+  height: 1.6em;
+  width: 1.6em;
+  vertical-align: middle;
+  color: var(--md-accent-fg-color);
+}
+
+/* Keep flag and command columns from wrapping */
+.md-typeset table:not([class]) td:first-child code {
+  white-space: nowrap;
+}
+
+/* Two column card grid for the home page */
+@media screen and (min-width: 45em) {
+  .md-typeset .grid.cards.two-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
