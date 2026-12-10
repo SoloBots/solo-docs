@@ -44,6 +44,10 @@ $ solo init --workspace ~/solobots
 
     `solo robot init` and `solo robot check` over SSH.
 
+-   :lucide-brain-circuit: __[Training on the HPC cluster](ml.md)__
+
+    `solo ml`: submit solo-ml tasks to Slurm, follow them and clean up.
+
 -   :lucide-square-terminal: __[Interactive session](interactive.md)__
 
     Run `solo` without arguments for a prompt with history.

@@ -17,6 +17,32 @@ solo-core = "/home/robot/code/solo-core"
 solo-docs = "/home/robot/solobots/solo-docs"
 ```
 
+## HPC cluster
+
+[`solo ml`](ml.md) reads the cluster login from the `[hpc]` table.
+`solo ml setup` writes it for you.
+
+```toml title="config.toml"
+[hpc]
+host = "slurm-login.hpc-service.hu-berlin.de"
+user = "<user>"
+root = "/lustre/informatik/<user>/solo-ml"
+uv_cache_dir = "/lustre/informatik/<user>/uv_cache"
+
+[hpc.env]
+MLFLOW_TRACKING_URI = "https://mlflow.example.org"
+```
+
+| Key             | Meaning                                                                      |
+| --------------- | ---------------------------------------------------------------------------- |
+| `host`, `user`  | SSH login node and your user name on it                                      |
+| `port`          | SSH port, 22 by default                                                      |
+| `identity`      | Private key. Without it the SSH agent and `~/.ssh/id_*` are tried             |
+| `root`          | Folder on the cluster for runs, caches and datasets                          |
+| `uv_cache_dir`  | uv's package cache, `<root>/uv_cache` by default                             |
+| `sync_on_login` | Run `uv sync` on the login node before submitting (compute nodes offline)    |
+| `[hpc.env]`     | Environment variables for every job. Keep secrets in `~/.config/solo-ml/env` on the cluster instead |
+
 ## Location
 
 The first of these that applies wins:
