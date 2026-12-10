@@ -53,8 +53,9 @@ command.
 
 ## `solo ml`
 
-`run`, `logs`, `cancel` and `pull` take a run: `<task>/<run id>` (a unique
-prefix is enough), a task name for its newest run, or a Slurm job id.
+`run` takes a task name and starts a new run. `logs`, `cancel` and `pull` pick
+an existing run: `<task>/<run id>` (a unique prefix is enough), a task name for
+its newest run, or a Slurm job id.
 
 | Command and flag                 | Effect                                                           |
 | -------------------------------- | ---------------------------------------------------------------- |
