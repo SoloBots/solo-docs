@@ -22,18 +22,32 @@ your `PATH`.
     mv solo-linux-amd64 ~/.local/bin/solo
     ```
 
-=== "macOS"
+=== "macOS (Apple Silicon)"
 
     ```sh
     mkdir -p ~/.local/bin
-    chmod +x solo-macos-arm64        # solo-macos-intel on Intel Macs
+    chmod +x solo-macos-arm64
     mv solo-macos-arm64 ~/.local/bin/solo
+    ```
+
+=== "macOS (Intel)"
+
+    ```sh
+    mkdir -p ~/.local/bin
+    chmod +x solo-macos-intel
+    mv solo-macos-intel ~/.local/bin/solo
     ```
 
 === "Windows"
 
     Rename `solo-windows-amd64.exe` to `solo.exe` and move it to a folder
     that is on your `PATH`.
+
+!!! warning "Release older than these docs?"
+
+    If a command from this guide is missing or a binary for your system isn't
+    on the releases page, install from source instead (see
+    [Installation](../solo-cli/installation.md#from-source)).
 
 See [Installation](../solo-cli/installation.md) for building from source and
 other details.

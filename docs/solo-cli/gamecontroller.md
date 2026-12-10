@@ -6,7 +6,8 @@ icon: lucide/radio
 
 `solo gc` (or `solo gamecontroller`) listens for the packets a RoboCup
 GameController broadcasts during a game and prints the game state. It is a
-quick way to check that a robot's network sees the GameController.
+quick way to check that the machine you run it on receives the
+GameController broadcasts, for example your laptop or desktop on the field network.
 
 ```text
 $ solo gc

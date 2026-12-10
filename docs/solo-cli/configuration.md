@@ -45,6 +45,16 @@ checks that the folder exists and is a git repository, and warns if its
 
     Point `SOLO_CONFIG_DIR` at a scratch folder:
 
-    ```sh
-    SOLO_CONFIG_DIR=/tmp/solo-test solo init --no-clone
-    ```
+    === "Linux / macOS"
+
+        ```sh
+        SOLO_CONFIG_DIR=/tmp/solo-test solo init --no-clone
+        ```
+
+    === "Windows (PowerShell)"
+
+        ```powershell
+        $env:SOLO_CONFIG_DIR = "$env:TEMP\solo-test"
+        solo init --no-clone
+        Remove-Item Env:SOLO_CONFIG_DIR
+        ```

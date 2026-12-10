@@ -27,7 +27,7 @@ Windows), make it executable and put it somewhere on your `PATH`:
     mv solo-linux-amd64 ~/.local/bin/solo
     ```
 
-=== "macOS"
+=== "macOS (Apple Silicon)"
 
     ```sh
     mkdir -p ~/.local/bin
@@ -35,8 +35,16 @@ Windows), make it executable and put it somewhere on your `PATH`:
     mv solo-macos-arm64 ~/.local/bin/solo
     ```
 
-    If macOS refuses to open the binary because it is from an unidentified
-    developer, allow it once with `xattr -d com.apple.quarantine ~/.local/bin/solo`.
+=== "macOS (Intel)"
+
+    ```sh
+    mkdir -p ~/.local/bin
+    chmod +x solo-macos-intel
+    mv solo-macos-intel ~/.local/bin/solo
+    ```
+
+If macOS refuses to open the binary because it is from an unidentified
+developer, allow it once with `xattr -d com.apple.quarantine ~/.local/bin/solo`.
 
 === "Windows"
 
@@ -51,6 +59,12 @@ Windows), make it executable and put it somewhere on your `PATH`:
     ```sh
     export PATH="$HOME/.local/bin:$PATH"
     ```
+
+!!! warning "Release older than these docs?"
+
+    Releases are only published when a version is tagged, so the latest
+    binary can lag behind `main`. If a command from these docs is missing or
+    there is no binary for your system, [install from source](#from-source).
 
 Check that it works:
 
