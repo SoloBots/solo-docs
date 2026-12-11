@@ -13,7 +13,7 @@ and on the robot.
 | `yabslc` | `src/bin/yabslc.rs` | compiles `behavior/*.yabsl` into `behavior/behavior.ybc` |
 | debug server | port 5401 on the robot | `behavior:reload`, `behavior:agent <name>` |
 | YABSL editor | `tools/yabsl-editor` | editing with live errors, completion and graphs |
-| YABSL simulator | `tools/yabsl-sim` | 2D games of two teams, hot reload, replays, game API |
+| YABSL simulator | `tools/yabsl-sim` | 2D games of two teams in a window or the browser, hot reload, replays, game API |
 | `print_behavior.py` | `tools/print_behavior.py` | prints the behavior's decisions from a robot log |
 
 ## Changing the behavior on a robot
@@ -67,6 +67,7 @@ packages listed in `tools/yabsl-editor/README.md`.
 cargo run -p yabsl-sim                                  # both teams play ./behavior
 cargo run -p yabsl-sim -- behavior ../other/behavior    # team 4 vs. team 99
 cargo run -p yabsl-sim -- --replay game.replay.gz       # watch a recorded game
+cargo run -p yabsl-sim -- --web                         # in the browser, see below
 ```
 
 A 2D game of two teams of three robots on an HSL KidSize field. Each robot runs its
@@ -82,6 +83,22 @@ perfectly within 6 m and ±60°.
   robot, let a robot fall.
 - **Kicking:** `MOTION_TYPE_KICK` with `kick_direction` works only in the simulator so
   far; the robot stands instead.
+
+### In the browser
+
+`yabsl-sim --web` plays the same live game, and serves a browser view of it (a React
+app in `tools/yabsl-sim/web`) on <http://127.0.0.1:8080>. The view does everything the
+window does: controls, dragging, agents, the selected robot's trace. A second tab lists
+the games of the game API and plays their replays or a replay file opened from disk.
+
+```sh
+cd tools/yabsl-sim/web && npm ci && npm run build && cd -   # once, and after changes to web/
+cargo run -p yabsl-sim -- --web
+```
+
+The game runs in `yabsl-sim` and sends each frame over a WebSocket, so the browser
+only draws. On a computer without a desktop, build without the window:
+`cargo run -p yabsl-sim --no-default-features --features server -- --web 0.0.0.0:8080`.
 
 ### Game API
 
@@ -102,7 +119,9 @@ python tools/yabsl-sim/play_game.py --server http://localhost:8080 \
 ```
 
 The Dockerfile and Kubernetes manifests are in `tools/yabsl-sim/`. See its README for
-the request format and deployment.
+the request format and deployment. The image includes the browser view, so after
+`kubectl port-forward service/yabsl-sim 8080:80` the cluster's games can be watched at
+<http://localhost:8080/#replays>.
 
 ## Reading the behavior from logs
 
