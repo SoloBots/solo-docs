@@ -46,6 +46,15 @@ software and get code onto a SoloBots robot.
 
     [:octicons-arrow-right-24: Reference](solo-cli/commands.md)
 
+-   :lucide-workflow:{ .lg .middle } __YABSL__
+
+    ---
+
+    The XABSL-like behavior language of the robots: language guide, symbols and
+    protos, differences to XABSL and tools.
+
+    [:octicons-arrow-right-24: YABSL](yabsl/index.md)
+
 </div>
 
 ## Repositories

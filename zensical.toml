@@ -39,6 +39,13 @@ nav = [
     ]},
     "solo-cli/development.md",
   ]},
+  { "YABSL" = [
+    "yabsl/index.md",
+    "yabsl/language.md",
+    "yabsl/symbols-and-protos.md",
+    "yabsl/differences.md",
+    "yabsl/tools.md",
+  ]},
 ]
 
 # With the "extra_css" option you can add your own CSS styling to customize
