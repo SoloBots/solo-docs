@@ -29,6 +29,7 @@ nav = [
     { "Guides" = [
       "solo-cli/init.md",
       "solo-cli/robot.md",
+      "solo-cli/ml.md",
       "solo-cli/interactive.md",
       "solo-cli/gamecontroller.md",
     ]},
