@@ -123,6 +123,9 @@ frame 1  t=0.014s  agent soccer
   motion_request.motion = MOTION_TYPE_STAND  by play_soccer
 ```
 
-Because the engine only uses `frame_info.time_ms` as its clock, running a program on
-the logged inputs gives the same decisions as on the robot. That makes it possible to
-test a changed behavior against a recorded game.
+Because the engine only uses `frame_info.time_ms` as its clock, running a program from
+the start of a log on the logged inputs gives the same decisions as on the robot. A
+changed behavior can be tested against a recorded game as long as everything it reads
+is in the log: `CognitionLogFrame` holds the representations that make up
+`BehaviorInput` (except `motion_info` so far), and the trace only holds the inputs the
+recorded behavior actually read.

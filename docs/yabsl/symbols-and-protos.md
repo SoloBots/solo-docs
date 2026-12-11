@@ -123,7 +123,10 @@ To give the behavior a new input, for example the robot's battery charge:
 
 2. Fill it in `src/threads/cognition.rs`, where `BehaviorInput` is assembled from the
    blackboard each frame.
-3. Rebuild, then recompile the behavior with `yabslc`.
+3. Build the robot program and deploy it to the robot. The robot can only supply the
+   new field once it runs the new code, and it refuses behaviors compiled for the new
+   protos until then.
+4. Recompile the behavior with `yabslc` and reload it.
 
 The editor offers the new symbol for completion and the compiler checks its type.
 Nothing has to be registered, declared in a symbol file or kept in sync by hand.

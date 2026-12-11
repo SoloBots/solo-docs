@@ -130,17 +130,17 @@ the best place to learn where they come from:
   and the
   [GermanTeam 2008 behavior](https://www.sim.informatik.tu-darmstadt.de/xabsl/examples/gt2008/index.html).
 - M. Lötzsch, J. Bach, H.-D. Burkhard, M. Jüngel:
-  [Designing Agent Behavior with the Extensible Agent Behavior Specification Language XABSL](http://www.martin-loetzsch.de/papers/rc03-xabsl.pdf),
+  [Designing Agent Behavior with the Extensible Agent Behavior Specification Language XABSL](https://doi.org/10.1007/978-3-540-25940-4_10),
   RoboCup 2003 Symposium.
-- M. Lötzsch: [XABSL, A Behavior Engineering System for Autonomous Agents](http://www.martin-loetzsch.de/papers/diploma-thesis.pdf),
+- M. Lötzsch: XABSL, A Behavior Engineering System for Autonomous Agents,
   diploma thesis, Humboldt-Universität zu Berlin, 2004.
 - M. Lötzsch, M. Risler, M. Jüngel:
-  [XABSL, A Pragmatic Approach to Behavior Engineering](http://www.sim.tu-darmstadt.de/publ/download/2006-IROSLoetzschRislerJuengel.pdf),
+  [XABSL, A Pragmatic Approach to Behavior Engineering](https://www.sim.informatik.tu-darmstadt.de/publ/download/2006-IROSLoetzschRislerJuengel.pdf),
   IROS 2006.
 - M. Risler, O. von Stryk:
-  [Formal Behavior Specification of Multi-Robot Systems Using Hierarchical State Machines in XABSL](http://www.sim.tu-darmstadt.de/publ/download/2008_RislerVonStryk.pdf),
+  [Formal Behavior Specification of Multi-Robot Systems Using Hierarchical State Machines in XABSL](https://www.sim.informatik.tu-darmstadt.de/publ/download/2008_RislerVonStryk.pdf),
   AAMAS 2008 workshop.
-- M. Risler: [Behavior Control for Single and Multiple Autonomous Agents Based on Hierarchical Finite State Machines](http://tuprints.ulb.tu-darmstadt.de/2046),
+- M. Risler: [Behavior Control for Single and Multiple Autonomous Agents Based on Hierarchical Finite State Machines](https://tuprints.ulb.tu-darmstadt.de/2046),
   PhD thesis, TU Darmstadt, 2009.
 
 Berlin United's use of XABSL is in the

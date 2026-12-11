@@ -26,6 +26,7 @@ and as used by Berlin United in [NaoTH](https://github.com/BerlinUnited/NaoTH).
 | Cooperative states | yes (later XABSL versions) | no |
 | Option parameters | always optional, missing ones are 0 | default values, missing ones are an error |
 | Decision syntax | `if/else` tree, every `if` needs an `else` | `if` with optional `else`, falls through to the next statement |
+| `action_done` with several called options | true if any is in a target state | true if all are |
 | Output conflicts | last write wins | last write wins, every frame starts from defaults |
 | Compiler | Ruby, writes intermediate code | Rust, writes a protobuf `YabslProgram` |
 | Error checking | names and syntax | also types, missing parameters, incomplete decisions, unreachable code, call cycles |
@@ -135,14 +136,19 @@ child's.
 Outputs cannot be read in YABSL. XABSL allows reading an output symbol, which makes the
 result depend on the order in which options ran.
 
-## Times
+## Times and `action_done`
 
 `state_time` and `option_time` are milliseconds since the state or option became
-active, as in the NaoTH engine. `action_done` means the same as in XABSL: all options
-that the active state calls are in a target state.
+active, as in the NaoTH engine.
 
-The engine's only clock is `frame_info.time_ms`. Given the same inputs, it makes the
-same decisions, which is what log replay and the simulator rely on.
+`action_done` differs when a state calls more than one option. In XABSL it is true if
+**any** called option is in a target state. In YABSL it is true only if **all** of them
+are. With a single called option, the usual case, both mean the same. When porting a
+state that calls two options, check which one should end it.
+
+The engine's only clock is `frame_info.time_ms`. Started from the same state and given
+the same sequence of inputs, it makes the same decisions, which is what log replay and
+the simulator rely on.
 
 ## Not (yet) in YABSL
 

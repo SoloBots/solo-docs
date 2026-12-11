@@ -188,8 +188,9 @@ Every Cognition frame the engine:
 An option runs at most once per frame. If two states call the same option in one
 frame, the second call is ignored and reported as an error in the trace.
 
-The engine's only clock is `frame_info.time_ms`, so the same inputs always give the
-same decisions. That is what makes replaying logs and the simulator work.
+The engine's only clock is `frame_info.time_ms`. Started from the same state (a fresh
+load or the same previous frames) and given the same sequence of inputs, it always makes
+the same decisions. That is what makes replaying logs and the simulator work.
 
 ## What the compiler checks
 
