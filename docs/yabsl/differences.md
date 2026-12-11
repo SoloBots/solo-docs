@@ -36,7 +36,7 @@ and as used by Berlin United in [NaoTH](https://github.com/BerlinUnited/NaoTH).
 ## Symbols come from protos
 
 This is the biggest change and has its own page: [Symbols and protos](symbols-and-protos.md).
-In short, there are no symbol files and no registration code. The compiler reads the
+In short, there are no symbol files and no registration code: `BehaviorInput` contains whole representations, so every value a module writes into them is a symbol. The compiler reads the
 proto descriptors and knows every symbol, its type and its enum values. A misspelled
 symbol is a compile error with file and line, not a failure while the robot loads the
 behavior.

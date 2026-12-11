@@ -50,6 +50,46 @@ message BehaviorOutput {
 }
 ```
 
+## Every representation value is a symbol
+
+`BehaviorInput` does not list single values. Each of its fields is a **whole
+representation**, the same message type that the modules write to the blackboard.
+That is why every value of these representations can be used in the behavior, without
+any extra work:
+
+1. **Modules write representations.** Every module in Cognition writes its
+   representations to the blackboard: `GameController` writes
+   `RoboCupGameControlData`, `WorldModel` writes `RobotPose` and `BallModel`. Values
+   from the other threads (`FallDownState` and `MotionInfo` from Motion, `Whistle`
+   from Audio) are copied to the blackboard at the start of the frame.
+2. **Representations are protos.** The structure of each representation is defined
+   once, in `proto/*.proto`. The Rust struct a module fills is generated from it.
+3. **`behavior.proto` includes those protos.** `BehaviorInput` imports
+   `ball_model.proto`, `robot_pose.proto` and so on and has one field per
+   representation. Right before behavior control runs, Cognition copies the blackboard's
+   representations into it.
+4. **The compiler reads the protos.** It walks through `BehaviorInput` and every
+   message inside it, so every number, `bool` and enum field of every included
+   representation becomes an input symbol, named by its path.
+
+```text
+WorldModel ──writes──▶ BallModel (proto/ball_model.proto)
+                           │  float x, float y, optional uint64 time_last_seen_ms
+                           ▼
+BehaviorInput.ball_model ──▶ ball_model.x, ball_model.y, ball_model.time_last_seen_ms
+```
+
+So when a module starts writing a new value, the behavior can use it as soon as the
+field is in the representation's `.proto` file. There is no list of symbols to keep in
+sync with the code.
+
+The one choice that is made by hand is **which representations** are in
+`BehaviorInput`. Today these are `FrameInfo`, `RoboCupGameControlData`,
+`FallDownState`, `BallModel`, `RobotPose`, `MotionInfo` and `Whistle`. Raw perception
+results such as `BallPercept` are left out on purpose: the behavior should decide on the
+models, not on single camera frames. Adding a representation is one line in
+`BehaviorInput` and one line in `cognition.rs` (see [Adding a symbol](#adding-a-symbol)).
+
 ### Input symbols
 
 Every number, `bool` or enum field inside `BehaviorInput`, at any depth, is an input
@@ -109,9 +149,14 @@ source of truth, the `.proto` file.
 
 ## Adding a symbol
 
-To give the behavior a new input, for example the robot's battery charge:
+**A new value in a representation that is already in `BehaviorInput`**, for example
+the ball's velocity in `BallModel`: add the field to `ball_model.proto` and let the
+module (`WorldModel`) write it. That is all on the robot side; the behavior can read
+`ball_model.velocity_x` after the next build.
 
-1. Add the field to a representation, or add a new representation to `BehaviorInput`:
+**A new representation**, for example the robot's battery charge:
+
+1. Add it to `BehaviorInput`:
 
     ```protobuf
     message BehaviorInput {
@@ -121,12 +166,15 @@ To give the behavior a new input, for example the robot's battery charge:
     }
     ```
 
-2. Fill it in `src/threads/cognition.rs`, where `BehaviorInput` is assembled from the
-   blackboard each frame.
-3. Build the robot program and deploy it to the robot. The robot can only supply the
+2. Copy it from the blackboard in `src/threads/cognition.rs`, where `BehaviorInput` is
+   assembled each frame.
+
+In both cases:
+
+1. Build the robot program and deploy it to the robot. The robot can only supply the
    new field once it runs the new code, and it refuses behaviors compiled for the new
    protos until then.
-4. Recompile the behavior with `yabslc` and reload it.
+2. Recompile the behavior with `yabslc` and reload it.
 
 The editor offers the new symbol for completion and the compiler checks its type.
 Nothing has to be registered, declared in a symbol file or kept in sync by hand.
@@ -291,7 +339,7 @@ change, are not logged.
 | | NaoTH (XABSL) | solo-core (YABSL) |
 |---|---|---|
 | Where symbols are defined | `.xabsl` symbol files **and** C++ `registerSymbols()` | the fields of `BehaviorInput` / `BehaviorOutput` |
-| Adding an input | declare in `.xabsl`, write or extend a C++ symbol module, register it | add a proto field, fill it in `cognition.rs` |
+| Adding an input | declare in `.xabsl`, write or extend a C++ symbol module, register it | add the field to the representation's proto; the module that writes it is all that is needed |
 | Name mismatch found | when the engine loads the behavior | when the behavior is compiled (or while typing in the editor) |
 | Computed inputs | C++ getter functions, also with parameters | computed in a module and stored in a representation, or written as an expression; built-in math functions |
 | Enums | declared in `.xabsl`, elements registered in C++ | proto enums, used directly |

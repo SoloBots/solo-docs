@@ -55,7 +55,9 @@ option striker {
   that are active form a tree, the *activation tree* in XABSL's words.
 
 In YABSL the input and output symbols are the fields of two protobuf messages,
-`BehaviorInput` and `BehaviorOutput`. Nothing has to be registered in code. This is the
+`BehaviorInput` and `BehaviorOutput`. `BehaviorInput` contains whole representations,
+the same proto messages the modules write, so every value a module writes into one of
+them can be used in the behavior. Nothing has to be registered in code. This is the
 biggest difference to how NaoTH uses XABSL and has its own page:
 [Symbols and protos](symbols-and-protos.md).
 
