@@ -8,6 +8,7 @@ icon: lucide/book-open
 | ------------------------- | ------------------------------------------------------------- |
 | `solo`                    | Start an [interactive session](interactive.md)                |
 | `solo init`               | [Set up the machine and the repositories](init.md)            |
+| `solo install`            | [Alias `solo` to the release build](installation.md#alias-to-your-clone) in `~/.bashrc` |
 | `solo config`             | Show the workspace and every registered repository            |
 | `solo config path`        | Print the location of the [config file](configuration.md)     |
 | `solo core`               | Open an interactive session in core mode                      |

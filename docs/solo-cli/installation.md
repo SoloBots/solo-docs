@@ -90,6 +90,28 @@ You need a recent stable [Rust toolchain](https://rustup.rs) (edition 2024).
     cargo install --path .
     ```
 
+### Alias to your clone
+
+If you work on `solo` itself, you can run the release build in your clone
+instead of installing a copy. `solo install` adds this line to `~/.bashrc`:
+
+```sh
+alias solo='/home/robot/solobots/solo-cli/target/release/solo'
+```
+
+```sh
+cd solo-cli
+cargo build --release
+./target/release/solo install
+source ~/.bashrc
+```
+
+After that every `cargo build --release` updates the `solo` you run. Running
+`solo install` again is safe: it replaces an existing `alias solo=` line
+instead of adding another one. Started from a debug build (`cargo run -- install`),
+it points the alias at `target/release/solo` next to it. Use `--rc ~/.zshrc`
+to write to another shell's startup file. Not available on Windows.
+
 ## Next steps
 
 Run [`solo init`](init.md) to set up the team repositories.
