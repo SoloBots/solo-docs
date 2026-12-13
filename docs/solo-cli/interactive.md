@@ -28,3 +28,12 @@ opens the session directly in core mode.
 | `back`                         | Return to the main prompt       |
 | `exit`, `quit` or ++ctrl+d++   | Leave the session               |
 | `help`                         | List the available commands     |
+
+## History
+
+Use ++arrow-up++ and ++arrow-down++ to go through earlier commands, also those
+from previous sessions. The history is saved after every command to
+`history` next to the [config file](configuration.md#location) (for example
+`~/.config/solo/history`) and keeps the last 1000 commands. `exit` and `quit`
+are not saved, and sessions running at the same time all add to the same
+history.
