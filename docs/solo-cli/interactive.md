@@ -27,7 +27,16 @@ opens the session directly in core mode.
 | `core`                         | Enter core mode                 |
 | `back`                         | Return to the main prompt       |
 | `exit`, `quit` or ++ctrl+d++   | Leave the session               |
+| ++ctrl+c++                     | Stop the running command, or clear the line at the prompt |
 | `help`                         | List the available commands     |
+
+## Stopping a command
+
+++ctrl+c++ stops the command that is running, such as `ml logs -f` or `gc`,
+and brings you back to the `solo>` prompt instead of closing the session.
+Following a log stops only the following: the Slurm job keeps running. At
+the prompt, ++ctrl+c++ clears what you typed; use `exit` or ++ctrl+d++ to
+leave.
 
 ## History
 
