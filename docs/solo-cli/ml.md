@@ -146,6 +146,26 @@ What happens:
     If they don't have it, pass `--sync` (or set `sync_on_login = true` in
     `[hpc]`) to run `uv sync` on the login node before submitting.
 
+## Running a task on your own machine
+
+Some tasks are small enough to run on a laptop, for example `dinov3-embed`,
+which embeds a folder of images before they go to labeling. `--local` runs the
+task's command with `uv run` in your checkout's task folder instead of
+submitting it:
+
+```sh
+solo ml run --local dinov3-embed
+solo ml run --local dinov3-embed -- --device cuda    # extra arguments work the same
+solo ml run --local dinov3-embed --dry-run           # show the command only
+```
+
+Nothing is uploaded and the outputs stay in the task folder, so there is
+nothing to `pull`. The command gets the task's `[env]` plus `SOLO_TASK`,
+`SOLO_GIT_SHA` and `SOLO_RUN_ID=local`, and your own environment (for
+example `HF_TOKEN`). Without `MLFLOW_TRACKING_URI` in your environment,
+MLflow logs to `mlruns/` in the task folder. The Slurm options (`--time`,
+`--gpus`, `--partition`, `--sync`, `--follow`) don't apply.
+
 ## Watching and managing runs
 
 Commands that take a run accept `<task>/<run id>` (a unique prefix of the run
