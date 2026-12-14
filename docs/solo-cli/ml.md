@@ -90,6 +90,8 @@ MUJOCO_GL = "egl"
 
 [files]
 exclude = ["checkpoints"] # (4)!
+include = ["dataset"] # (5)!
+results = ["segmentations"] # (6)!
 ```
 
 1.  Run with `uv run` inside the task folder.
@@ -99,6 +101,11 @@ exclude = ["checkpoints"] # (4)!
 4.  Files that are never uploaded, on top of what `.gitignore` hides. A
     pattern without `/` matches anywhere (`*.pt`), one with `/` matches from
     the repository root.
+5.  Folders or files inside the task folder that are uploaded even though
+    `.gitignore` hides them, e.g. a local image dataset that must not end up
+    in git. `exclude` still applies to them.
+6.  What the job writes inside its task folder. `solo ml pull` then downloads
+    just these into your local task folder (see below).
 
 `solo-ml.toml` at the root of solo-ml holds the defaults for every task in the
 same format, such as `partition = "robocup"` and the shared sbatch template
@@ -121,7 +128,8 @@ solo ml run yolo-seg-dummy --dry-run                # show the script and files 
 What happens:
 
 1. `solo` packs your solo-ml checkout: every file git knows about, including
-   uncommitted changes, minus what `.gitignore` and `[files] exclude` hide.
+   uncommitted changes, minus what `.gitignore` and `[files] exclude` hide,
+   plus the ignored files below `[files] include`.
 2. It uploads the snapshot to a new folder
    `<root>/runs/<task>/<date>-<commit>/` (with `-dirty` when you had
    uncommitted changes), so every run keeps the exact code it ran with.
@@ -155,6 +163,15 @@ solo ml pull yolo-ball-dummy/20261210-21 --path tasks/yolo-ball-dummy/runs
 
 `solo ml pull` downloads to `solo-ml/pulled/<task>/<run id>/` (git ignores it)
 unless you pass `--to`. It leaves out the run's `.venv`.
+
+For a task with `[files] results`, a plain `solo ml pull` downloads only those
+paths and puts them into your local task folder, e.g.
+`tasks/sam3-segment/segmentations/` next to `tasks/sam3-segment/dataset/`.
+Each result path is replaced as a whole, so nothing from an earlier pull is
+left mixed in, and anything you saved inside it yourself is gone too: keep
+your own files elsewhere. A result the run did not write is left as it was.
+`--all`, `--path` or `--to` switch this off and download as described above
+(`--to DIR` alone gets the whole run, not just the results).
 
 ## Cleaning up
 
