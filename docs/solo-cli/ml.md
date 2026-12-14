@@ -167,8 +167,11 @@ unless you pass `--to`. It leaves out the run's `.venv`.
 For a task with `[files] results`, a plain `solo ml pull` downloads only those
 paths and puts them into your local task folder, e.g.
 `tasks/sam3-segment/segmentations/` next to `tasks/sam3-segment/dataset/`.
-Files from an earlier pull are overwritten. `--all` downloads the whole run
-folder to `pulled/` as usual.
+Each result path is replaced as a whole, so nothing from an earlier pull is
+left mixed in, and anything you saved inside it yourself is gone too: keep
+your own files elsewhere. A result the run did not write is left as it was.
+`--all`, `--path` or `--to` switch this off and download as described above
+(`--to DIR` alone gets the whole run, not just the results).
 
 ## Cleaning up
 
