@@ -27,6 +27,9 @@ ssh booster@192.168.10.102
 cd ~/solo && ./solo
 ```
 
+What the program then does on the robot, and how to make it stand and look around,
+is in [Running solo-core on the robot](../solo-core/robot.md).
+
 ## How the robot build works
 
 The Booster K1 runs Ubuntu 22.04 on an aarch64 Jetson. solo-core builds a static
@@ -66,6 +69,11 @@ mode = "755"
 [[files]]
 source = "behavior/behavior.ybc"
 target = "/home/booster/solo/behavior/behavior.ybc"
+
+[[files]]
+source = "config/general"                   # (5)!
+target = "/home/booster/solo/config/general"
+# ... config/robots and config/robots.cfg the same way
 ```
 
 1.  The robot's Rust target. Its linker is set in `.cargo/config.toml`.
@@ -75,6 +83,8 @@ target = "/home/booster/solo/behavior/behavior.ybc"
     same on every system.
 4.  `[[files]]` work exactly like in [`robot/files.toml`](robot.md#what-gets-copied),
     and may point at build results in `target/`.
+5.  The [config](../solo-core/robot.md#player-numbers) with the player numbers.
+    `config/private/` is left out on purpose: it only exists on the robot.
 
 ## How it works
 

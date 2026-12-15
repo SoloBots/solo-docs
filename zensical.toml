@@ -40,6 +40,9 @@ nav = [
     ]},
     "solo-cli/development.md",
   ]},
+  { "solo-core" = [
+    "solo-core/robot.md",
+  ]},
   { "YABSL" = [
     "yabsl/index.md",
     "yabsl/language.md",
