@@ -72,9 +72,11 @@ Check that it works:
 solo --version
 ```
 
-A release prints its tag, such as `solo v0.0.5`. A build from source after
-that tag prints `solo v0.0.5-dev (…)`, see
-[version numbers](development.md#version-numbers).
+Releases after `v0.0.5` print their tag, such as `solo v0.0.6`; older ones
+print `solo 0.1.0`. A build from a clone after a tag prints something like
+`solo v0.0.6-dev (…)`. `cargo install --git` builds from a checkout without
+tags, so it prints the `Cargo.toml` version and commit, such as
+`solo 0.1.0 (abc1234)`. See [version numbers](development.md#version-numbers).
 
 ## From source
 
