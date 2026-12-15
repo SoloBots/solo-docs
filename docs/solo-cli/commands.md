@@ -11,7 +11,6 @@ icon: lucide/book-open
 | `solo install`            | [Alias `solo` to the release build](installation.md#alias-to-your-clone) in `~/.bashrc` |
 | `solo config`             | Show the workspace and every registered repository            |
 | `solo config path`        | Print the location of the [config file](configuration.md)     |
-| `solo core`               | Open an interactive session in core mode                      |
 | `solo core status`        | Show where solo-core is checked out and its git state         |
 | `solo core build`         | [Cross compile solo-core](core.md) for the robot              |
 | `solo core deploy`        | Build solo-core and copy it to a robot over SSH               |
