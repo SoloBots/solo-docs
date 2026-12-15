@@ -49,6 +49,7 @@ message BehaviorInput {
   RobotPose robot_pose = 5;
   MotionInfo motion_info = 6;
   Whistle whistle = 7;
+  PlayerInfo player_info = 8;
 }
 
 // Everything a YABSL behavior can set.
@@ -96,7 +97,8 @@ sync with the code.
 
 The one choice that is made by hand is **which representations** are in
 `BehaviorInput`. Today these are `FrameInfo`, `RoboCupGameControlData`,
-`FallDownState`, `BallModel`, `RobotPose`, `MotionInfo` and `Whistle`. Raw perception
+`FallDownState`, `BallModel`, `RobotPose`, `MotionInfo`, `Whistle` and `PlayerInfo`
+(the robot's team and player number from the [config](../solo-core/robot.md#player-numbers)). Raw perception
 results such as `BallPercept` are left out on purpose: the behavior should decide on the
 models, not on single camera frames. Adding a representation is one line in
 `BehaviorInput` and one line in `cognition.rs` (see [Adding a symbol](#adding-a-symbol)).
