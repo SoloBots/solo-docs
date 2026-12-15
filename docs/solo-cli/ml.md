@@ -13,10 +13,10 @@ and submitted an `sbatch` script by hand.
 solo ml setup                       # once: cluster login and folders
 solo ml check                       # test the connection
 solo ml list                        # tasks in your solo-ml checkout
-solo ml run yolo-ball-dummy         # upload a snapshot and submit the job
-solo ml logs yolo-ball-dummy -f     # follow the job's log
+solo ml run rl-k1-walk              # upload a snapshot and submit the job
+solo ml logs rl-k1-walk -f          # follow the job's log
 solo ml status                      # every run and the state of its job
-solo ml pull yolo-ball-dummy        # download the run's outputs
+solo ml pull rl-k1-walk             # download the run's outputs
 solo ml clean                       # delete old finished runs
 ```
 
