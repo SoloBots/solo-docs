@@ -72,6 +72,10 @@ Check that it works:
 solo --version
 ```
 
+A release prints its tag, such as `solo v0.0.5`. A build from source after
+that tag prints `solo v0.0.5-dev (…)`, see
+[version numbers](development.md#version-numbers).
+
 ## From source
 
 You need a recent stable [Rust toolchain](https://rustup.rs) (edition 2024).
