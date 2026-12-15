@@ -13,8 +13,8 @@ icon: lucide/book-open
 | `solo config path`        | Print the location of the [config file](configuration.md)     |
 | `solo core`               | Open an interactive session in core mode                      |
 | `solo core status`        | Show where solo-core is checked out and its git state         |
-| `solo core compile-local` | Build solo-core for this machine *(not implemented yet)*      |
-| `solo core compile-robot` | Cross compile solo-core for the robot *(not implemented yet)* |
+| `solo core build`         | [Cross compile solo-core](core.md) for the robot              |
+| `solo core deploy`        | Build solo-core and copy it to a robot over SSH               |
 | `solo robot init`         | [Copy the robot files](robot.md) from solo-core over SSH      |
 | `solo robot check`        | Check which of those files are present on a robot             |
 | `solo ml setup`           | Save the [HPC cluster](ml.md) login and folders               |
@@ -51,6 +51,15 @@ command.
 | `-p, --port`     | SSH port, 22 by default                         |
 | `-i, --identity` | Log in with a private key instead of a password |
 | `--dry-run`      | Only list the files (`init` only)               |
+
+## `solo core deploy`
+
+Takes the connection flags of `solo robot init` and:
+
+| Flag         | Effect                                                   |
+| ------------ | -------------------------------------------------------- |
+| `--no-build` | Copy the last build instead of building first            |
+| `--dry-run`  | Build and list the files without connecting to the robot |
 
 ## `solo ml`
 
@@ -91,4 +100,4 @@ its newest run, or a Slurm job id.
 | Variable              | Effect                                                    |
 | --------------------- | --------------------------------------------------------- |
 | `SOLO_CONFIG_DIR`     | Folder for `config.toml`, overrides the default location  |
-| `SOLO_ROBOT_PASSWORD` | Robot password for `solo robot`, skips the prompt         |
+| `SOLO_ROBOT_PASSWORD` | Robot password for `solo robot` and `solo core deploy`, skips the prompt |

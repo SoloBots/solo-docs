@@ -39,7 +39,7 @@ src/
 ├── commands/          one module per subcommand
 │   ├── init.rs
 │   ├── config.rs
-│   ├── core.rs
+│   ├── core.rs        `solo core build` and `deploy`
 │   ├── robot.rs       `solo robot init` and `check`
 │   └── gc.rs          GameController packet parser and listener
 ├── robot/             solo-core file manifest and the SSH client
