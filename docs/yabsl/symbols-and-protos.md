@@ -49,6 +49,7 @@ message BehaviorInput {
   RobotPose robot_pose = 5;
   MotionInfo motion_info = 6;
   Whistle whistle = 7;
+  PlayerInfo player_info = 8;
 }
 
 // Everything a YABSL behavior can set.

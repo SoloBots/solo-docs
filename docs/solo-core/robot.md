@@ -37,15 +37,18 @@ the head moves. Switch it on once the walk is tested.
 solo-core **never changes the robot's mode**. It only sends commands while the robot
 is in its WALK mode, and nothing in DAMP or PREP. So you decide when the robot moves:
 
-1. Start the program on the robot:
+1. Make sure the robot is **not in WALK** (switch to PREP or DAMP with the remote
+   first), then start the program on the robot:
 
     ```sh
-    ssh booster@192.168.10.102
+    ssh booster@192.168.10.102     # the robot's wired address, see below
     cd ~/solo && ./solo
     ```
 
     It prints `Robot: boo41, team 4, player 1` and `[Booster] Robot mode ...`
-    whenever the mode changes.
+    whenever the mode changes. As an extra safeguard, the program sends nothing
+    until it has seen the robot in a mode other than WALK. If the robot was
+    already in WALK when it started, switch to PREP and back to WALK.
 
 2. With the remote control, put the robot into **PREP** (LT + START) and place it
    stably on its feet.
@@ -82,8 +85,9 @@ Each file is a group named after the file, as in NaoTH: `player_number` in
 
 The robot finds its name itself: it looks up its serial number or nickname from
 `/opt/booster/robot_info.txt` in `config/robots.cfg`. The number there names the
-robot (`41` is `boo41`) and is also the last part of its IP address, as for the
-brainwasher stick. A robot that is not listed uses `config/general/`.
+robot (`41` is `boo41`) and is also the last part of its WLAN address, which the
+brainwasher stick sets (`10.0.4.41`). The wired address (`192.168.10.102` above) is
+Booster's default and does not follow the robot number. A robot that is not listed uses `config/general/`.
 
 To give a robot another number, edit `config/robots/<name>/player.toml` and deploy.
 For a single game, write `config/private/player.toml` on the robot instead. The command
