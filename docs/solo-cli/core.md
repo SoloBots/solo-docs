@@ -12,6 +12,7 @@ solo core build                        # build the robot program and the behavio
 solo core deploy --dry-run             # build and list what would be copied
 solo core deploy -H 192.168.10.102     # build and copy, asks for the password of `booster`
 solo core deploy -H 192.168.10.102 --no-build   # copy the last build again
+solo core deploy -H 192.168.10.102 --player 3   # and give the robot player number 3
 ```
 
 !!! warning "Set up the robot first"
@@ -73,7 +74,9 @@ target = "/home/booster/solo/behavior/behavior.ybc"
 [[files]]
 source = "config/general"                   # (5)!
 target = "/home/booster/solo/config/general"
-# ... config/robots and config/robots.cfg the same way
+
+[player]
+target = "/home/booster/solo/config/private/player.toml" # (6)!
 ```
 
 1.  The robot's Rust target. Its linker is set in `.cargo/config.toml`.
@@ -83,8 +86,10 @@ target = "/home/booster/solo/config/general"
     same on every system.
 4.  `[[files]]` work exactly like in [`robot/files.toml`](robot.md#what-gets-copied),
     and may point at build results in `target/`.
-5.  The [config](../solo-core/robot.md#player-numbers) with the player numbers.
-    `config/private/` is left out on purpose: it only exists on the robot.
+5.  The general [config](../solo-core/robot.md#player-numbers).
+    `config/private/` only exists on the robot.
+6.  Where `--player` (and `--team`) write the robot's
+    [player number](../solo-core/robot.md#player-numbers).
 
 ## How it works
 
@@ -112,5 +117,7 @@ upload and returns to the prompt.
 | `-i, --identity` | Log in with a private key instead of a password             |
 | `--no-build`     | Copy the last build instead of building first               |
 | `--dry-run`      | Build and list the files without connecting to the robot    |
+| `--player`       | Player number of this robot (1 to 20), written to its config |
+| `--team`         | Team number, written together with `--player`               |
 
 `SOLO_ROBOT_PASSWORD` skips the password prompt, as for `solo robot`.

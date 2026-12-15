@@ -41,11 +41,11 @@ is in its WALK mode, and nothing in DAMP or PREP. So you decide when the robot m
    first), then start the program on the robot:
 
     ```sh
-    ssh booster@192.168.10.102     # the robot's wired address, see below
+    ssh booster@192.168.10.102
     cd ~/solo && ./solo
     ```
 
-    It prints `Robot: boo41, team 4, player 1` and `[Booster] Robot mode ...`
+    It prints `Team 4, player 1` and `[Booster] Robot mode ...`
     whenever the mode changes. As an extra safeguard, the program sends nothing
     until it has seen the robot in a mode other than WALK. If the robot was
     already in WALK when it started, switch to PREP and back to WALK.
@@ -67,35 +67,34 @@ which robots answer.
 
 ## Player numbers
 
+As with NaoTH's deploy tool, a robot gets its player number when you deploy to it:
+
+```sh
+solo core deploy -H 192.168.10.102 --player 1            # this robot keeps the goal
+solo core deploy -H 192.168.10.102 --player 3 --team 4
+```
+
+This writes `config/private/player.toml` on the robot (the `[player]` table of
+`robot/deploy.toml` says where). Without `--player`, the number on the robot stays as
+it is. `robot/robots.cfg` is not involved: it only maps each robot's hardware id to its
+IP address for `solo robot init`.
+
 The config is layered like NaoTH's `Config/` folder. A later folder replaces single
 keys of an earlier one:
 
 ```text
 config/
-  robots.cfg              which robot is which: "<serial or nickname>=<number>"
-  general/player.toml     team_number = 4, player_number = 2
-  general/motion.toml     walking_enabled = false
-  robots/boo41/player.toml  player_number = 1
-  robots/boo42/player.toml  player_number = 2
-  private/*.toml          only on the robot, never in git: overrides for one game
+  general/player.toml   team_number = 4, player_number = 2   (in git)
+  general/motion.toml   walking_enabled = false              (in git)
+  private/player.toml   only on the robot, written by deploy --player
 ```
 
 Each file is a group named after the file, as in NaoTH: `player_number` in
 `player.toml`. Unknown keys are an error at start-up, so typos don't go unnoticed.
-
-The robot finds its name itself: it looks up its serial number or nickname from
-`/opt/booster/robot_info.txt` in `config/robots.cfg`. The number there names the
-robot (`41` is `boo41`) and is also the last part of its WLAN address, which the
-brainwasher stick sets (`10.0.4.41`). The wired address (`192.168.10.102` above) is
-Booster's default and does not follow the robot number. A robot that is not listed uses `config/general/`.
-
-To give a robot another number, edit `config/robots/<name>/player.toml` and deploy.
-For a single game, write `config/private/player.toml` on the robot instead. The command
-line wins over every file:
+The command line wins over every file:
 
 ```sh
 ./solo --player 3 --team 4      # this run only
-./solo --robot boo42            # use another robot's config
 ./solo --platform dummy         # on a PC: no Booster SDK, commands nothing
 ```
 
