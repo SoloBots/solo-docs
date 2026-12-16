@@ -72,6 +72,12 @@ Check that it works:
 solo --version
 ```
 
+Releases after `v0.0.5` print their tag, such as `solo v0.0.6`; older ones
+print `solo 0.1.0`. A build from a clone after a tag prints something like
+`solo v0.0.6-dev (…)`. `cargo install --git` builds from a checkout without
+tags, so it prints the `Cargo.toml` version and commit, such as
+`solo 0.1.0 (abc1234)`. See [version numbers](development.md#version-numbers).
+
 ## From source
 
 You need a recent stable [Rust toolchain](https://rustup.rs) (edition 2024).

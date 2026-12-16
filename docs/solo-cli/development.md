@@ -61,7 +61,8 @@ let core = config.require_repo("solo-core")?; // (1)!
 
 ## Releasing
 
-Push a tag that starts with `v` (for example `v0.2.0`):
+Push a tag that is `v` followed by a version number (for example `v0.2.0`).
+The version shown by `solo --version` only uses tags that match `v[0-9]*`:
 
 ```sh
 git tag v0.2.0
@@ -70,3 +71,25 @@ git push origin v0.2.0
 
 The release workflow builds the binaries for Linux, macOS (Intel and Apple
 Silicon) and Windows and attaches them to a GitHub release.
+
+### Version numbers
+
+`solo --version` takes its version from git, not from `Cargo.toml`. At build
+time `build.rs` runs `git describe --tags` against the newest tag that matches
+`v[0-9]*`. Examples, with `v0.0.6` as the latest tag:
+
+| Build                                         | `solo --version`                                           |
+| --------------------------------------------- | ---------------------------------------------------------- |
+| On the tag `v0.0.6` (release binaries)        | `solo v0.0.6`                                              |
+| 3 commits after `v0.0.6`                      | `solo v0.0.6-dev (3 commits after v0.0.6, abc1234)`        |
+| Same, with uncommitted changes                | `solo v0.0.6-dev (3 commits after v0.0.6, abc1234, dirty)` |
+| A git checkout without tags                   | `solo 0.1.0 (abc1234)` (`Cargo.toml` version and commit)   |
+| No git, e.g. a source archive                 | `solo 0.1.0` (the `Cargo.toml` version)                    |
+
+Releases up to `v0.0.5` were built before this and print the `Cargo.toml`
+version (`solo 0.1.0`).
+
+So you don't need to bump `Cargo.toml` before tagging. A clone only knows
+the tags it has fetched; run `git fetch --tags` if your build reports an old
+tag. The release workflow checks out the full history (`fetch-depth: 0`) for
+the same reason.
