@@ -96,8 +96,9 @@ flowchart TB
 - The server waits for every robot before it steps (**lockstep**). A slow robot process
   slows the game down but never changes it. Headless, a game runs as fast as the pod can,
   several times real time.
-- The **referee** runs the game (READY, SET, PLAYING, goals, FINISHED), like the
-  GameController on a real field.
+- The **referee** runs the game (READY, SET, PLAYING, set plays, penalties, goals,
+  FINISHED), like the GameController on a real field. 2D and 3D share it, see
+  [Referee and GameController](../solo-core/referee.md).
 
 The robots write their logs as on the real robot. They are packed into `logs.tar.gz`.
 
