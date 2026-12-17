@@ -133,9 +133,17 @@ If they match, the game log says `using the image's packages`. If they don't mat
 tries `uv sync`, which needs PyPI and fails in the cluster.
 
 !!! note "When solo-core changes the server's packages"
-    If `tools/sim3d/server/uv.lock` in solo-core changes a package, update
-    `sim-builder/sim3d-requirements.txt` in the VAT repository to the same versions. After
-    the image is rebuilt, games work again.
+    The check uses the version ranges in the build's `pyproject.toml` (for example
+    `numpy>=2`, `mujoco==4.0.1`), not its `uv.lock`. A newer lock alone does not break games.
+    Games of a build fail only when its `pyproject.toml` adds a package or asks for versions
+    the image doesn't have.
+
+    Then update `sim-builder/sim3d-requirements.txt` in the VAT repository so the image
+    satisfies the new ranges. Every game uses the same `sim-builder:latest` image, so the image
+    must satisfy old and new builds alike. Pick versions inside both ranges where they overlap.
+    If they can't overlap (for example a new exact `mujoco` pin), older builds stop playing
+    3D games with the new image, and **Rebuild** does not help, because it uses the same
+    image. Play their games from a newer commit instead.
 
 ## Not yet
 
