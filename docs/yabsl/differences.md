@@ -166,6 +166,6 @@ the simulator rely on.
 | Editor | [xabsleditor](https://github.com/BerlinUnited/xabsleditor) (Java) | YABSL editor (`tools/yabsl-editor`, Rust and GPUI) with live checking with the real compiler |
 | Graphs | xabsleditor, XABSL documentation generator | YABSL editor: state machine and option graph |
 | Run-time view | RobotControl BehaviorViewer | `tools/print_behavior.py`, YABSL simulator |
-| Testing without a robot | the whole robot program in SimSpark (3D) | 2D simulator `tools/sim2d`, also as an API in Kubernetes |
+| Testing without a robot | the whole robot program in SimSpark (3D) | 2D simulator `tools/sim2d` (WebAssembly: browser, Node, game Jobs in the cluster) |
 
 See [Tools and workflow](tools.md).

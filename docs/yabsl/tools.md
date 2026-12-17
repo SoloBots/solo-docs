@@ -63,11 +63,24 @@ packages listed in `tools/yabsl-editor/README.md`.
 
 ## Simulator
 
+The 2D simulator (`tools/sim2d`) is one Rust library compiled to **WebAssembly**. It
+runs the same everywhere: in the browser for live games, in Node for headless games and
+batches, and the same way in the [Visual Analytics Tool](../vat/games-2d.md) (Watch
+live in the browser, game Jobs in Node). The same behaviors and seed give the same game
+on your computer and in the cluster.
+
 ```sh
-cargo run -p sim2d                                  # both teams play ./behavior
-cargo run -p sim2d -- behavior ../other/behavior    # team 4 vs. team 99
-cargo run -p sim2d -- --replay game.replay.gz       # watch a recorded game
-cargo run -p sim2d -- --web                         # in the browser, see below
+# once
+rustup target add wasm32-unknown-unknown
+cargo install --locked wasm-bindgen-cli --version <the wasm-bindgen version in Cargo.lock>
+cd tools/sim2d/web && npm ci
+
+# live game in the browser, both teams play behavior/ (http://localhost:5173)
+npm run dev
+SIM2D_TEAM99=../../../../other/behavior npm run dev   # team 99 plays another folder
+
+# headless games and batches, from the repository root (build first: sh tools/sim2d/wasm/build.sh)
+node tools/sim2d/node/play.mjs behavior ../other/behavior --games 20 --seconds 300
 ```
 
 A 2D game of two teams of three robots on an HSL KidSize field. Each robot runs its
@@ -75,61 +88,21 @@ team's behavior with the real engine at 30 frames per second. It tests decisions
 motions or perception: robots are circles that walk at the requested speed and see
 perfectly within 6 m and ±60°.
 
-- **Hot reload:** when a file in a team's folder changes, that team's behavior is
-  recompiled and restarted, like `behavior:reload`.
+- **Hot reload:** when a `.yabsl` file in a team's folder changes, the dev server tells
+  the page, which compiles and swaps in that team's behavior, like `behavior:reload`.
 - **Debugging:** click a robot to see its `BehaviorTrace` for the last frame: options
   and states, every `if` with its result, inputs read and outputs written.
 - **Situations:** pause, step frame by frame, run up to 8× faster, drag the ball or a
   robot, let a robot fall.
+- **Replays:** "Save replay" saves the game so far; the tab Replays opens replay files,
+  also those of `node/play.mjs` (`game.replay.gz`) and of the Visual Analytics Tool.
 - **Kicking:** `MOTION_TYPE_KICK` with `kick_direction` works only in the simulator so
   far; the robot stands instead.
 
-The same Rust code runs in three places. Only where the game runs and who draws it differ:
-
-| | Where the game runs | Who draws it | Used for |
-|---|---|---|---|
-| Window (`cargo run -p sim2d`) | the `sim2d` program on your computer | the same program | working on a behavior at your desk, hot reload |
-| Browser view (`--web`, `--serve`) | the `sim2d` program, locally or in a container | a React page that gets each frame over a WebSocket | the same in a browser; the game API plays headless games and batches |
-| WebAssembly (`tools/sim2d/wasm`) | inside the browser page, no server | that page | **Watch live** in the [Visual Analytics Tool](../vat/games-2d.md), stored as a run |
-
-### In the browser
-
-`sim2d --web` plays the same live game, and serves a browser view of it (a React
-app in `tools/sim2d/web`) on <http://127.0.0.1:8080>. The view does everything the
-window does: controls, dragging, agents, the selected robot's trace. A second tab lists
-the games of the game API and plays their replays or a replay file opened from disk.
-
-```sh
-cd tools/sim2d/web && npm ci && npm run build && cd -   # once, and after changes to web/
-cargo run -p sim2d -- --web
-```
-
-The game runs in `sim2d` and sends each frame over a WebSocket, so the browser
-only draws. On a computer without a desktop, build without the window:
-`cargo run -p sim2d --no-default-features --features server -- --web 0.0.0.0:8080`.
-
-### Game API
-
-`sim2d --serve` plays games on request, headless and as fast as the CPU allows (a
-10 minute game takes about 2 s). It is meant to run as a service in Kubernetes, to
-compare two versions of a behavior over many games:
-
-| Request | Does |
-|---------|------|
-| `POST /games` | starts a game with each team's `.yabsl` files, answers with its id |
-| `GET /games`, `GET /games/<id>` | status, score and events |
-| `GET /games/<id>/replay` | the replay of a finished game |
-| `DELETE /games/<id>` | deletes a game |
-
-```sh
-python tools/sim2d/play_game.py --server http://localhost:8080 \
-  behavior ../other/behavior --seconds 300 --replay game.replay.gz
-```
-
-The Dockerfile and Kubernetes manifests are in `tools/sim2d/`. See its README for
-the request format and deployment. The image includes the browser view, so after
-`kubectl port-forward service/sim2d 8080:80` the cluster's games can be watched at
-<http://localhost:8080/#replays>.
+`node/play.mjs` writes each game like a game Job of the Visual Analytics Tool:
+`summary.json`, `frames/<n>.json.gz` and `game.replay.gz`, and prints team 4's record
+for a batch. A 10 minute game takes about 20 s. See `tools/sim2d/README.md` for the
+options and the WebAssembly API.
 
 ## Reading the behavior from logs
 
