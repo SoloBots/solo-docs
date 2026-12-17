@@ -126,8 +126,8 @@ then runs Perception, Cognition and Motion once for each frame the simulator sen
 answers with the `MotionCommand`. The simulator waits for every robot before it moves
 on, so a game is the same however fast the computer is. `platform/sim3d/` switches on
 the simulator's providers, as in the 2D simulator, and turns walking on. The
-GameController comes over UDP as on the field; several processes on one computer all
-receive it. Logs go to `logs/<robot>/`. The simulator's `--start-robots` starts one
+simulator's referee sends the GameController packets and the whistle with every step
+(or forwards a real GameController's), so the process needs no other network. Logs go to `logs/<robot>/`. The simulator's `--start-robots` starts one
 process for every robot of the scene.
 
 !!! note "`--platform dummy` on a PC"
