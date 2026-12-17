@@ -13,7 +13,7 @@ and on the robot.
 | `yabslc` | `src/bin/yabslc.rs` | compiles `behavior/*.yabsl` into `behavior/behavior.ybc` |
 | debug server | port 5401 on the robot | `behavior:reload`, `behavior:agent <name>` |
 | YABSL editor | `tools/yabsl-editor` | editing with live errors, completion and graphs |
-| YABSL simulator | `tools/yabsl-sim` | 2D games of two teams in a window or the browser, hot reload, replays, game API |
+| 2D simulator (sim2d) | `tools/sim2d` | 2D games of two teams in a window or the browser, hot reload, replays, game API |
 | `print_behavior.py` | `tools/print_behavior.py` | prints the behavior's decisions from a robot log |
 
 ## Changing the behavior on a robot
@@ -64,10 +64,10 @@ packages listed in `tools/yabsl-editor/README.md`.
 ## Simulator
 
 ```sh
-cargo run -p yabsl-sim                                  # both teams play ./behavior
-cargo run -p yabsl-sim -- behavior ../other/behavior    # team 4 vs. team 99
-cargo run -p yabsl-sim -- --replay game.replay.gz       # watch a recorded game
-cargo run -p yabsl-sim -- --web                         # in the browser, see below
+cargo run -p sim2d                                  # both teams play ./behavior
+cargo run -p sim2d -- behavior ../other/behavior    # team 4 vs. team 99
+cargo run -p sim2d -- --replay game.replay.gz       # watch a recorded game
+cargo run -p sim2d -- --web                         # in the browser, see below
 ```
 
 A 2D game of two teams of three robots on an HSL KidSize field. Each robot runs its
@@ -84,25 +84,33 @@ perfectly within 6 m and ±60°.
 - **Kicking:** `MOTION_TYPE_KICK` with `kick_direction` works only in the simulator so
   far; the robot stands instead.
 
+The same Rust code runs in three places. Only where the game runs and who draws it differ:
+
+| | Where the game runs | Who draws it | Used for |
+|---|---|---|---|
+| Window (`cargo run -p sim2d`) | the `sim2d` program on your computer | the same program | working on a behavior at your desk, hot reload |
+| Browser view (`--web`, `--serve`) | the `sim2d` program, locally or in a container | a React page that gets each frame over a WebSocket | the same in a browser; the game API plays headless games and batches |
+| WebAssembly (`tools/sim2d/wasm`) | inside the browser page, no server | that page | **Watch live** in the [Visual Analytics Tool](../vat/games-2d.md), stored as a run |
+
 ### In the browser
 
-`yabsl-sim --web` plays the same live game, and serves a browser view of it (a React
-app in `tools/yabsl-sim/web`) on <http://127.0.0.1:8080>. The view does everything the
+`sim2d --web` plays the same live game, and serves a browser view of it (a React
+app in `tools/sim2d/web`) on <http://127.0.0.1:8080>. The view does everything the
 window does: controls, dragging, agents, the selected robot's trace. A second tab lists
 the games of the game API and plays their replays or a replay file opened from disk.
 
 ```sh
-cd tools/yabsl-sim/web && npm ci && npm run build && cd -   # once, and after changes to web/
-cargo run -p yabsl-sim -- --web
+cd tools/sim2d/web && npm ci && npm run build && cd -   # once, and after changes to web/
+cargo run -p sim2d -- --web
 ```
 
-The game runs in `yabsl-sim` and sends each frame over a WebSocket, so the browser
+The game runs in `sim2d` and sends each frame over a WebSocket, so the browser
 only draws. On a computer without a desktop, build without the window:
-`cargo run -p yabsl-sim --no-default-features --features server -- --web 0.0.0.0:8080`.
+`cargo run -p sim2d --no-default-features --features server -- --web 0.0.0.0:8080`.
 
 ### Game API
 
-`yabsl-sim --serve` plays games on request, headless and as fast as the CPU allows (a
+`sim2d --serve` plays games on request, headless and as fast as the CPU allows (a
 10 minute game takes about 2 s). It is meant to run as a service in Kubernetes, to
 compare two versions of a behavior over many games:
 
@@ -114,13 +122,13 @@ compare two versions of a behavior over many games:
 | `DELETE /games/<id>` | deletes a game |
 
 ```sh
-python tools/yabsl-sim/play_game.py --server http://localhost:8080 \
+python tools/sim2d/play_game.py --server http://localhost:8080 \
   behavior ../other/behavior --seconds 300 --replay game.replay.gz
 ```
 
-The Dockerfile and Kubernetes manifests are in `tools/yabsl-sim/`. See its README for
+The Dockerfile and Kubernetes manifests are in `tools/sim2d/`. See its README for
 the request format and deployment. The image includes the browser view, so after
-`kubectl port-forward service/yabsl-sim 8080:80` the cluster's games can be watched at
+`kubectl port-forward service/sim2d 8080:80` the cluster's games can be watched at
 <http://localhost:8080/#replays>.
 
 ## Reading the behavior from logs

@@ -4,7 +4,8 @@ icon: lucide/square
 
 # 2D games
 
-The 2D simulator is `yabsl-sim` from solo-core (`tools/yabsl-sim`, see
+The 2D simulator is `sim2d` from solo-core (`tools/sim2d`, called `yabsl-sim` before
+December 2026; see
 [YABSL tools](../yabsl/tools.md#simulator)). Two teams of three robots, team 4 and
 team 99, play on a 2D field. Each robot runs its YABSL behavior; walking, kicking and
 seeing are simulated simply.
@@ -39,7 +40,7 @@ sequenceDiagram
     API->>S3: games/<id>/teams.tar.gz
     API->>Job: start, with presigned URLs
     Job->>S3: download the build and the teams
-    Note over Job: yabsl-sim plays headless,<br/>much faster than real time
+    Note over Job: sim2d plays headless,<br/>much faster than real time
     Job->>S3: frames/0000.json.gz ..., game.replay.gz, summary.json (last)
     Page->>API: GET /api/simulations/<run id>/ (polls)
     API-->>Page: finished
@@ -59,7 +60,7 @@ stepping (← and →, with Shift for 30 frames, Space to pause). Click a robot 
 ## Watch live (in your browser)
 
 **Watch live** runs the same simulator as **WebAssembly in your browser**. Nothing runs in
-the cluster and nothing is saved. You can:
+the cluster. You can:
 
 - play, pause, step and change the speed,
 - drag the ball or a robot, and make a robot fall,
@@ -67,15 +68,26 @@ the cluster and nothing is saved. You can:
 - edit `.yabsl` files for one team and try them at once.
 
 This is the quickest way to try a behavior change before committing it. It needs commits
-that have `tools/yabsl-sim/wasm`; for older ones the button is hidden.
+that have `tools/sim2d/wasm` (or `tools/yabsl-sim/wasm` from before the rename); for older
+ones the button is hidden.
+
+Every live game is recorded in the browser. When it ends it is **stored as a 2D run**, so it
+shows up in the list of runs and plays in the replay player like any other game; **Save as
+run** stores a game before its end. The run's results say that it was played live, whether
+it was stopped early and how many changes were made by hand (moved the ball or a robot, made
+one fall, changed an agent or a behavior), and the run page lists them, because such a game
+is no longer what the behaviors alone would have played. Edited `.yabsl` files are not
+saved, but the frames keep what the edited behavior decided. The live page also offers the
+game's replay file (`.replay.gz`) for download, to open with `sim2d --replay`.
 
 ```mermaid
 flowchart LR
     subgraph browser["Your browser"]
-        wasm["yabsl-sim<br/>(WebAssembly)"]
+        wasm["sim2d<br/>(WebAssembly)"]
         ui["field, controls,<br/>behavior editor"]
         ui <--> wasm
     end
     api["VAT backend"] -- "yabsl_sim_wasm.js / .wasm<br/>from SeaweedFS" --> wasm
     api -- "behavior/*.yabsl<br/>from GitHub" --> ui
+    ui -- "recorded game<br/>(summary, frames)" --> api
 ```

@@ -21,11 +21,14 @@ One build makes everything both simulators need for that code:
 
 | File in SeaweedFS | What it is | Used by |
 | --- | --- | --- |
-| `yabsl-sim.tar.gz` | the 2D simulator (`yabsl-sim`) and its web view | 2D game Jobs |
+| `yabsl-sim.tar.gz` | the 2D simulator (`sim2d`) and its web view | 2D game Jobs |
 | `yabsl_sim_wasm.js`, `yabsl_sim_wasm_bg.wasm` | the 2D simulator as WebAssembly | **Watch live** in your browser |
 | `scene3d.xml` | the 3D field and robots as a MuJoCo model | **Preview the field** in your browser |
 | `sim3d.tar.gz` | the 3D game bundle: `solo`, `yabslc`, `sim3d-scene`, the 3D server, `config/`, `models/`, `proto/`, and solo-ml's `policy_runtime.py` | 3D game Jobs |
 | `manifest.json` | what the build contains, written last | the backend |
+
+The stored names stay the old ones (`yabsl-sim`) also for commits after the rename to
+`tools/sim2d`, so builds made before it stay valid.
 
 Older commits make fewer files: without `tools/sim3d` there is no 3D part, without
 `tools/sim3d/server` there are no 3D games.
@@ -37,7 +40,7 @@ panel. It is **not a git commit**. It is a hash of the git tree ids of the folde
 simulator is built from:
 
 - `src/`, `proto/`, `build.rs`, `Cargo.toml`, `Cargo.lock`
-- `tools/yabsl-sim`, and `tools/sim3d` when it exists
+- `tools/sim2d` (`tools/yabsl-sim` in older commits), and `tools/sim3d` when it exists
 - `config/` and `models/` when the commit has the 3D game server
 
 The behaviors (`behavior/`) are **not** part of the key, because both simulators compile the
