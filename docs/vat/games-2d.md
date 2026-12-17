@@ -63,28 +63,26 @@ stepping (← and →, with Shift for 30 frames, Space to pause). Click a robot 
 the cluster. You can:
 
 - play, pause, step and change the speed,
-- drag the ball or a robot, and make a robot fall,
-- pick each player's agent,
-- edit `.yabsl` files for one team and try them at once.
+- drag the ball or a robot,
+- click a robot to see what its behavior decides.
 
-This is the quickest way to try a behavior change before committing it. It needs commits
+It needs commits
 that have `tools/sim2d/wasm` (or `tools/yabsl-sim/wasm` from before the rename); for older
 ones the button is hidden.
 
 Every live game is recorded in the browser. When it ends it is **stored as a 2D run**, so it
 shows up in the list of runs and plays in the replay player like any other game; **Save as
 run** stores a game before its end. The run's results say that it was played live, whether
-it was stopped early and how many changes were made by hand (moved the ball or a robot, made
-one fall, changed an agent or a behavior), and the run page lists them, because such a game
-is no longer what the behaviors alone would have played. Edited `.yabsl` files are not
-saved, but the frames keep what the edited behavior decided. The live page also offers the
+it was stopped early and how many changes were made by hand (moved the ball or a robot), and
+the run page lists them, because such a game is no longer what the behaviors alone would
+have played. The live page also offers the
 game's replay file (`.replay.gz`) for download, to open in the 2D simulator's browser view (tab Replays).
 
 ```mermaid
 flowchart LR
     subgraph browser["Your browser"]
         wasm["sim2d<br/>(WebAssembly)"]
-        ui["field, controls,<br/>behavior editor"]
+        ui["field and controls"]
         ui <--> wasm
     end
     api["VAT backend"] -- "yabsl_sim_wasm.js / .wasm<br/>from SeaweedFS" --> wasm
