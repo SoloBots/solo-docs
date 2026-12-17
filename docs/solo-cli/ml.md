@@ -202,7 +202,7 @@ The simulator and the robot never fetch a policy from MLflow. They run the
 ```sh
 solo ml promote rl-k1-walk/20261217-12      # a run (prefix of the run id is enough)
 solo ml promote rl-k1-walk --name k1-walk   # another folder under models/
-solo ml promote --file ~/Downloads/policy.onnx --name rl-k1-walk
+solo ml promote --file ~/Downloads/policy.onnx --name rl-k1-walk --run-id 20261217-120000-abc
 ```
 
 It writes `solo-core/models/<name>/policy.onnx` (by default `<name>` is the run's
@@ -213,7 +213,9 @@ you which run to look up in MLflow.
 
 The run's policy is the `policy.onnx` in `logs/<run id>/` of its folder on the
 cluster. Once `solo ml clean` has removed the run, download `policy/policy.onnx`
-from the run in MLflow and promote it with `--file`.
+from the run in MLflow and promote it with `--file`. Pass the run's name with
+`--run-id` so `provenance.toml` still says where the policy comes from: a file
+alone only gets its name and sha256 recorded, not the job, commit or command.
 
 The policy says in its metadata which `policy_interface` it needs (see the
 rl-k1-walk README). The runtime refuses a policy it can't run, so promoting
