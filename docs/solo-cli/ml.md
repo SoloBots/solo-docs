@@ -17,6 +17,7 @@ solo ml run rl-k1-walk              # upload a snapshot and submit the job
 solo ml logs rl-k1-walk -f          # follow the job's log
 solo ml status                      # every run and the state of its job
 solo ml pull rl-k1-walk             # download the run's outputs
+solo ml promote rl-k1-walk          # pin the run's policy.onnx in solo-core
 solo ml clean                       # delete old finished runs
 ```
 
@@ -192,6 +193,32 @@ left mixed in, and anything you saved inside it yourself is gone too: keep
 your own files elsewhere. A result the run did not write is left as it was.
 `--all`, `--path` or `--to` switch this off and download as described above
 (`--to DIR` alone gets the whole run, not just the results).
+
+## Promoting a policy
+
+The simulator and the robot never fetch a policy from MLflow. They run the
+`policy.onnx` that is checked in to solo-core. `solo ml promote` puts it there:
+
+```sh
+solo ml promote rl-k1-walk/20261217-12      # a run (prefix of the run id is enough)
+solo ml promote rl-k1-walk --name k1-walk   # another folder under models/
+solo ml promote --file ~/Downloads/policy.onnx --name rl-k1-walk
+```
+
+It writes `solo-core/models/<name>/policy.onnx` (by default `<name>` is the run's
+task) and a `provenance.toml` with the run id, Slurm job, solo-ml commit,
+training command and the file's sha256. Commit both in solo-core. Whoever runs
+that solo-core commit gets exactly that policy, and the provenance file tells
+you which run to look up in MLflow.
+
+The run's policy is the `policy.onnx` in `logs/<run id>/` of its folder on the
+cluster. Once `solo ml clean` has removed the run, download `policy/policy.onnx`
+from the run in MLflow and promote it with `--file`.
+
+The policy says in its metadata which `policy_interface` it needs (see the
+rl-k1-walk README). The runtime refuses a policy it can't run, so promoting
+a policy from a newer training setup fails loudly in the simulator instead
+of walking badly.
 
 ## Cleaning up
 
