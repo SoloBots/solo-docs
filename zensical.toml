@@ -42,6 +42,7 @@ nav = [
   ]},
   { "solo-core" = [
     "solo-core/robot.md",
+    "solo-core/field.md",
   ]},
   { "YABSL" = [
     "yabsl/index.md",

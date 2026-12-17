@@ -87,6 +87,8 @@ config/
   general/player.toml          team_number = 4, player_number = 2   (in git)
   general/motion.toml          walking_enabled = false              (in git)
   general/modules.toml         which modules run on the robot       (in git)
+  general/field.toml           which field file is used             (in git)
+  fields/*.toml                one file per field, see The field    (in git)
   platform/sim2d/modules.toml  what differs in the 2D simulator     (in git)
   platform/sim3d/*.toml        what differs in the 3D simulator     (in git)
   private/player.toml          only on the robot, written by deploy --player

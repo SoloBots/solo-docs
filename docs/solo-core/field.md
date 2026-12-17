@@ -1,0 +1,51 @@
+# The field
+
+Every field we play on is one file in solo-core's `config/fields/`, and
+`config/general/field.toml` says which one is used:
+
+```toml
+# config/general/field.toml
+name = "hsl-2026-small"
+```
+
+The robot, the 2D simulator and the 3D simulator all read these files, so they always
+play on the same field. The robot prints the field's name at start-up
+(`Field: HSL 2026 small`). `solo core deploy` copies `config/fields/` to the robot.
+
+## A new field for a competition
+
+1. Copy a file in `config/fields/`, for example to `config/fields/robocup-2027.toml`.
+2. Change the numbers.
+3. Put its name in `config/general/field.toml` (or, for one platform only, in
+   `config/platform/<platform>/field.toml`).
+
+A file that doesn't make sense is an error at start-up: an unknown key, a negative size,
+a penalty area wider than the field, corner arcs bigger than the field, and so on.
+
+## What a field file holds
+
+Lengths in metres. x points towards the goal on the right, y to the left.
+
+| Table | Keys |
+|---|---|
+| `[field]` | `length` (goal line to goal line), `width` (touchline to touchline), `line_width`, `border` (grass outside the lines), `stripes` (only for looks) |
+| `[goal]` | `depth`, `width` (between the posts), `height` (below the crossbar), `post_radius` |
+| `[goal_area]`, `[penalty_area]` | `length` (from the goal line), `width` |
+| `[marks]` | `penalty_mark_distance`, `penalty_mark` (`"cross"` or `"dot"`), `center_circle_radius`, `mark_size` (length of a cross or diameter of a dot), `corner_arc_radius` (0 means no corner arcs) |
+| `[ball]` | `radius`, `mass` |
+
+There are two files so far:
+
+- `hsl-2026-small.toml`: HSL 2026, small division, from rcssservermj. Not yet checked
+  line by line against the rule book. This is the default.
+- `hsl-kidsize-2024.toml`: the sizes the 2D simulator had built in before field files
+  (2.6 m goals, 5 m penalty area). Older 2D replays and runs are drawn with it.
+
+## In the simulators
+
+- **2D:** the field is built into the simulator when it is compiled (like the rest of
+  the robot config). Replays and stored runs remember their field, so the browser view
+  and the Visual Analytics Tool draw each game on the field it was played on.
+- **3D:** `sim3d-scene` builds the MuJoCo world from the field file, with dots and corner
+  arcs if the file has them. A scene (`tools/sim3d/scenes/*.toml`) can name another
+  field with `field = "hsl-kidsize-2024"`.
