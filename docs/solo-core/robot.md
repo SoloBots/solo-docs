@@ -125,7 +125,9 @@ process, like a SimSpark agent:
 then runs Perception, Cognition and Motion once for each frame the simulator sends and
 answers with the `MotionCommand`. The simulator waits for every robot before it moves
 on, so a game is the same however fast the computer is. `platform/sim3d/` switches on
-the simulator's providers, as in the 2D simulator, and turns walking on. The
+the simulator's providers, as in the 2D simulator, and turns walking and kicking on.
+Kicks are scripted in the simulator, like in 2D: a standing robot with the ball in
+front of it stands for 0.8 s while the ball rolls off. The
 simulator's referee sends the GameController packets and the whistle with every step
 (or forwards a real GameController's), so the process needs no other network. Logs go to `logs/<robot>/`. The simulator's `--start-robots` starts one
 process for every robot of the scene.
