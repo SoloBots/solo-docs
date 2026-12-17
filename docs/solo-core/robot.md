@@ -88,11 +88,12 @@ config/
   general/motion.toml          walking_enabled = false              (in git)
   general/modules.toml         which modules run on the robot       (in git)
   platform/sim2d/modules.toml  what differs in the 2D simulator     (in git)
+  platform/sim3d/*.toml        what differs in the 3D simulator     (in git)
   private/player.toml          only on the robot, written by deploy --player
 ```
 
 `platform/<platform>/` is read between `general/` and `private/`, for the platform
-given with `--platform` (`k1`, `dummy`, `sim2d`). `modules.toml` switches modules by
+given with `--platform` (`k1`, `dummy`, `sim2d`, `sim3d`). `modules.toml` switches modules by
 name, like NaoTH's `modules.cfg`: in the 2D simulator `CameraProvider` and
 `BallDetector` are off, and `SimBallPerceptProvider` and `GroundTruthLocator` give the
 ball percept and the robot pose from the simulator. The program does not start if
@@ -110,6 +111,24 @@ The command line wins over every file:
 
 The behavior reads the numbers as `player_info.player_number` and
 `player_info.team_number`.
+
+## In the 3D simulator
+
+In the 3D simulator (`tools/sim3d/server` in solo-core) every K1 is its own `solo`
+process, like a SimSpark agent:
+
+```sh
+./solo --platform sim3d --robot blue-2 --sim 127.0.0.1:5600 --team 4 --player 2 --debug-port 5402
+```
+
+`--robot` is the robot's name in the simulator's scene. The process connects over TCP,
+then runs Perception, Cognition and Motion once for each frame the simulator sends and
+answers with the `MotionCommand`. The simulator waits for every robot before it moves
+on, so a game is the same however fast the computer is. `platform/sim3d/` switches on
+the simulator's providers, as in the 2D simulator, and turns walking on. The
+GameController comes over UDP as on the field; several processes on one computer all
+receive it. Logs go to `logs/<robot>/`. The simulator's `--start-robots` starts one
+process for every robot of the scene.
 
 !!! note "`--platform dummy` on a PC"
     The default platform `k1` also works on a PC, and then talks to any robot in the
