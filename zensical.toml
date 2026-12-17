@@ -50,6 +50,15 @@ nav = [
     "yabsl/differences.md",
     "yabsl/tools.md",
   ]},
+  { "Visual Analytics Tool" = [
+    "vat/index.md",
+    { "Simulation" = [
+      "vat/builds.md",
+      "vat/games-2d.md",
+      "vat/games-3d.md",
+      "vat/runs.md",
+    ]},
+  ]},
 ]
 
 # With the "extra_css" option you can add your own CSS styling to customize

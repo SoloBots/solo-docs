@@ -55,6 +55,15 @@ software and get code onto a SoloBots robot.
 
     [:octicons-arrow-right-24: YABSL](yabsl/index.md)
 
+-   :lucide-chart-network:{ .lg .middle } __Visual Analytics Tool__
+
+    ---
+
+    The team website: build our code's simulators, play 2D and 3D games in the
+    cluster and watch the replays.
+
+    [:octicons-arrow-right-24: Visual Analytics Tool](vat/index.md)
+
 </div>
 
 ## Repositories
@@ -64,5 +73,6 @@ software and get code onto a SoloBots robot.
 | [solo-cli](https://github.com/SoloBots/solo-cli) | The `solo` command line tool |
 | [solo-docs](https://github.com/SoloBots/solo-docs) | This documentation |
 | [solo-core](https://github.com/SoloBots/solo-core) | Monolithic robot control software |
+| [Visual-Analytics-Tool-2](https://github.com/SoloBots/Visual-Analytics-Tool-2) | The team website (Visual Analytics Tool) |
 | Network-Manager | Robot network configuration |
 | [GameController](https://github.com/RoboCup-HumanoidSoccerLeague/GameController) | Official RoboCup Humanoid League GameController |
