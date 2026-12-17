@@ -149,4 +149,5 @@ tries `uv sync`, which needs PyPI and fails in the cluster.
 
 - a different behavior per team (both play team 4's)
 - watching a game live while it plays
-- kicking and getting up in the 3D simulator
+- a real kick (kicks are scripted: the ball rolls off, the robot stands) and getting
+  up in the 3D simulator
