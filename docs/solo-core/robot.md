@@ -84,10 +84,20 @@ keys of an earlier one:
 
 ```text
 config/
-  general/player.toml   team_number = 4, player_number = 2   (in git)
-  general/motion.toml   walking_enabled = false              (in git)
-  private/player.toml   only on the robot, written by deploy --player
+  general/player.toml          team_number = 4, player_number = 2   (in git)
+  general/motion.toml          walking_enabled = false              (in git)
+  general/modules.toml         which modules run on the robot       (in git)
+  platform/sim2d/modules.toml  what differs in the 2D simulator     (in git)
+  private/player.toml          only on the robot, written by deploy --player
 ```
+
+`platform/<platform>/` is read between `general/` and `private/`, for the platform
+given with `--platform` (`k1`, `dummy`, `sim2d`). `modules.toml` switches modules by
+name, like NaoTH's `modules.cfg`: in the 2D simulator `CameraProvider` and
+`BallDetector` are off, and `SimBallPerceptProvider` and `GroundTruthLocator` give the
+ball percept and the robot pose from the simulator. The program does not start if
+`modules.toml` names a module that does not exist, or if a representation such as
+`RobotPose` has no provider or two.
 
 Each file is a group named after the file, as in NaoTH: `player_number` in
 `player.toml`. Unknown keys are an error at start-up, so typos don't go unnoticed.
