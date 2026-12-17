@@ -40,7 +40,7 @@ sequenceDiagram
     API->>S3: games/<id>/teams.tar.gz
     API->>Job: start, with presigned URLs
     Job->>S3: download the build and the teams
-    Note over Job: sim2d plays headless,<br/>much faster than real time
+    Note over Job: sim2d (WebAssembly in Node)<br/>plays headless, faster than real time
     Job->>S3: frames/0000.json.gz ..., game.replay.gz, summary.json (last)
     Page->>API: GET /api/simulations/<run id>/ (polls)
     API-->>Page: finished
@@ -78,7 +78,7 @@ it was stopped early and how many changes were made by hand (moved the ball or a
 one fall, changed an agent or a behavior), and the run page lists them, because such a game
 is no longer what the behaviors alone would have played. Edited `.yabsl` files are not
 saved, but the frames keep what the edited behavior decided. The live page also offers the
-game's replay file (`.replay.gz`) for download, to open with `sim2d --replay`.
+game's replay file (`.replay.gz`) for download, to open in the 2D simulator's browser view (tab Replays).
 
 ```mermaid
 flowchart LR
