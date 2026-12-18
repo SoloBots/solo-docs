@@ -23,11 +23,11 @@ solo robot check -H 192.168.10.41   # verify the files are there
 ## What gets copied
 
 The list of files lives in solo-core, in
-[`robot/files.toml`](https://github.com/SoloBots/solo-core/blob/main/robot/files.toml),
+[`config/init/init_manifest.toml`](https://github.com/SoloBots/solo-core/blob/main/config/init/init_manifest.toml),
 not in `solo`. That way the files always match the solo-core branch you have
 checked out, and adding a file to the robot needs no new release of `solo`.
 
-```toml title="robot/files.toml (excerpt)"
+```toml title="config/init/init_manifest.toml (excerpt)"
 version = 1
 
 after = [ # (1)!
@@ -40,7 +40,7 @@ source = "media" # (2)!
 target = "/home/booster/solo/media"
 
 [[files]]
-source = "robot/brainwash"
+source = "config/init/brainwash"
 target = "/usr/bin/brainwash"
 mode = "755" # (3)!
 root = true  # (4)!
@@ -52,12 +52,16 @@ root = true  # (4)!
 4.  Set for anything outside the user's home folder. The file is moved into
     place with `sudo`.
 
-To add a file to the robot, add a `[[files]]` entry to `robot/files.toml` in
-solo-core and run `solo robot init` again.
+To add a file to the robot, add a `[[files]]` entry to `config/init/init_manifest.toml`
+in solo-core and run `solo robot init` again.
+
+The init manifest is only for the one-time setup of a robot. Building and copying
+the robot program is a separate step with its own manifest, `robot/deploy.toml`:
+see [`solo core`](core.md).
 
 ## How it works
 
-1. `solo` reads `robot/files.toml` from your solo-core checkout and shows the
+1. `solo` reads `config/init/init_manifest.toml` from your solo-core checkout and shows the
    branch it uses.
 2. It logs in to the robot over SSH. The password is asked for once and also
    used for `sudo`.
