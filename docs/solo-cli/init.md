@@ -57,7 +57,6 @@ can find them.
 | `solo-cli`        | This tool                                       |
 | `solo-docs`       | Team documentation                              |
 | `solo-core`       | Monolithic robot control software               |
-| `Network-Manager` | Robot network configuration                     |
 | `GameController`  | Official RoboCup Humanoid League GameController |
 
 The SoloBots repositories are cloned over SSH, so you need an
