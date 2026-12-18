@@ -38,8 +38,16 @@ A missing program is reported but doesn't stop the setup. Pass
 
 === "Use repositories I already cloned"
 
-    You are asked for the folder of each repository. Leave an answer empty to
-    skip it.
+    For each repository you choose what to do:
+
+    - **Keep it**: only shown when the repository is already set up.
+    - **Choose its folder**: opens the folder picker. Open the clone and press
+      ++space++.
+    - **Type its path**: enter the folder as text.
+    - **Clone it into a folder**: only shown when the repository is not set up.
+      Pick a folder in the folder picker and the repository is cloned into
+      `<folder>/<name>`.
+    - **Skip**: only shown when the repository is not set up.
 
 Either way, the location of every repository is saved to the
 [config](configuration.md), so other commands (for example `solo core status`)
