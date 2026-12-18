@@ -84,8 +84,9 @@ target = "/home/booster/solo/config/private/player.toml" # (6)!
 3.  Run on your machine from the root of solo-core after `cargo build`, here to
     compile `behavior/*.yabsl`. They run without a shell, so they behave the
     same on every system.
-4.  `[[files]]` work exactly like in [`robot/files.toml`](robot.md#what-gets-copied),
-    and may point at build results in `target/`.
+4.  `[[files]]` work exactly like in the [init manifest](robot.md#what-gets-copied),
+    and may point at build results in `target/`. Unlike the init manifest, there
+    are no `after` commands.
 5.  The general [config](../solo-core/robot.md#player-numbers).
     `config/private/` only exists on the robot.
 6.  Where `--player` (and `--team`) write the robot's
