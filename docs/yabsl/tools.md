@@ -61,6 +61,22 @@ It is a separate crate, so `cargo build` in solo-core does not need it. It needs
 recent Rust (1.100 works) and, on Linux, the X11/Wayland and Vulkan development
 packages listed in `tools/yabsl-editor/README.md`.
 
+## VS Code
+
+`tools/vscode-yabsl` in solo-core is a small VS Code extension that highlights
+`.yabsl` files: keywords, option and state names, `@parameters`, input and output
+symbols, enum values and built-in functions. It also toggles `//` comments and
+matches brackets. It does not check the code; use the editor or `yabslc` for errors.
+
+```sh
+cd tools/vscode-yabsl
+npx @vscode/vsce package --skip-license
+code --install-extension yabsl-0.1.0.vsix
+```
+
+Or run **Extensions: Install from VSIX...** in VS Code. With Remote - WSL, install it
+from the WSL window.
+
 ## Simulator
 
 The 2D simulator (`tools/sim2d`) is one Rust library compiled to **WebAssembly**. It
