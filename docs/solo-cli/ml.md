@@ -13,6 +13,7 @@ and submitted an `sbatch` script by hand.
 solo ml setup                       # once: cluster login and folders
 solo ml check                       # test the connection
 solo ml list                        # tasks in your solo-ml checkout
+solo ml queue                       # is the robocup partition free?
 solo ml run rl-k1-walk              # upload a snapshot and submit the job
 solo ml logs rl-k1-walk -f          # follow the job's log
 solo ml status                      # every run and the state of its job
@@ -116,6 +117,34 @@ same format, such as `partition = "robocup"` and the shared sbatch template
 To add a task, copy one of the dummy tasks, change `train.py` and the
 dependencies (`uv add ...` inside the task folder), and check it with
 `solo ml run <task> --dry-run`.
+
+## Checking if the partition is free
+
+```sh
+solo ml queue                       # the robocup partition
+solo ml queue --partition <name>    # another one
+```
+
+It prints the `date`, `sinfo` and `squeue` commands it runs on the cluster,
+then the nodes, the running and waiting jobs, and the answer:
+
+```text
+Nodes:
+  gpu1  mixed  2/2 GPUs in use
+Running:
+          10  alice          1 GPU  until 13:23 at the latest
+           8  bob            1 GPU  until 13:53 at the latest
+
+⏳ robocup is busy. Most likely a GPU is free at 13:23 (in 30m),
+   or earlier if jobs finish before their time limit.
+   All jobs in the queue are done by about 13:53.
+```
+
+"Free" means that a job for one GPU could start now. The estimate comes from
+the time limits of the running jobs and from the start times Slurm has planned
+for the waiting ones. Jobs often finish before their time limit, so a GPU can
+be free earlier. A new job with a higher priority can also push it back. Times
+are the cluster's local time.
 
 ## Running a task
 

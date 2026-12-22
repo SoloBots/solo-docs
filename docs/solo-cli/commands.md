@@ -21,6 +21,7 @@ icon: lucide/book-open
 | `solo ml list`            | List the training tasks in solo-ml                            |
 | `solo ml run`             | [Submit a task](ml.md#running-a-task) as a Slurm job          |
 | `solo ml status`          | Show runs and the state of their jobs                         |
+| `solo ml queue`           | [Check if the robocup partition is free](ml.md#checking-if-the-partition-is-free), or when it will be |
 | `solo ml logs`            | Print or follow a run's log                                   |
 | `solo ml cancel`          | Cancel a run's job                                            |
 | `solo ml pull`            | Download a run's files                                        |
