@@ -125,20 +125,28 @@ solo ml queue                       # the robocup partition
 solo ml queue --partition <name>    # another one
 ```
 
-It prints the `date`, `sinfo` and `squeue` commands it runs on the cluster,
-then the nodes, the running and waiting jobs, and the answer:
+It prints each `sinfo` and `squeue` command it runs on the cluster, with what
+the command found right below it, and then the answer (commands shortened here):
 
 ```text
-Nodes:
-  gpu1  mixed  2/2 GPUs in use
-Running:
-          10  alice          1 GPU  until 13:23 at the latest
-           8  bob            1 GPU  until 13:53 at the latest
+$ sinfo -p robocup ...
+  node gpu1 (mixed): 1 of 2 GPUs in use
 
-⏳ robocup is busy. Most likely a GPU is free at 13:23 (in 30m),
-   or earlier if jobs finish before their time limit.
-   All jobs in the queue are done by about 13:53.
+$ squeue -p robocup ...
+  no jobs in robocup
+
+$ squeue -w gpu1 ...
+  job 4711  alice  1 GPU  running until 15:43 at the latest  (partition short)
+
+✅ robocup is free: 1 of 2 GPUs available now
+   No robocup job is running. The rest is used by jobs from outside robocup on the same nodes.
 ```
+
+A **node** is one computer of the cluster. A **partition** is a queue that hands
+out jobs to a set of nodes, and a node can belong to several partitions. So a
+GPU in a robocup node can be in use although no robocup job is running. Only
+then does `solo` run the last command, which lists the jobs of every partition
+on those nodes.
 
 "Free" means that a GPU is unused on a node that still has a CPU and memory
 left. A task that asks for more CPUs or memory than that still has to wait. For
