@@ -135,18 +135,15 @@ $ sinfo -p robocup ...
 $ squeue -p robocup ...
   no jobs in robocup
 
-$ squeue -w gpu1 ...
-  job 4711  alice  1 GPU  running until 15:43 at the latest  (partition short)
-
 ✅ robocup is free: 1 of 2 GPUs available now
    No robocup job is running. The rest is used by jobs from outside robocup on the same nodes.
 ```
 
 A **node** is one computer of the cluster. A **partition** is a queue that hands
 out jobs to a set of nodes, and a node can belong to several partitions. So a
-GPU in a robocup node can be in use although no robocup job is running. Only
-then does `solo` run the last command, which lists the jobs of every partition
-on those nodes.
+GPU in a robocup node can be in use although no robocup job is running. `solo`
+only looks at those other jobs when no GPU is left. It then also runs
+`squeue -w <nodes>` to find out when they end.
 
 "Free" means that a GPU is unused on a node that still has a CPU and memory
 left. A task that asks for more CPUs or memory than that still has to wait. For
