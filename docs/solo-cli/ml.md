@@ -140,11 +140,14 @@ Running:
    All jobs in the queue are done by about 13:53.
 ```
 
-"Free" means that a job for one GPU could start now. The estimate comes from
-the time limits of the running jobs and from the start times Slurm has planned
-for the waiting ones. Jobs often finish before their time limit, so a GPU can
-be free earlier. A new job with a higher priority can also push it back. Times
-are the cluster's local time.
+"Free" means that a GPU is unused on a node that still has a CPU and memory
+left. A task that asks for more CPUs or memory than that still has to wait. For
+a partition without GPUs, `solo` counts CPUs instead, and the output says so.
+
+The estimate comes from the time limits of the running jobs and from the start
+times Slurm has planned for the waiting ones. Jobs often finish before their
+time limit, so a GPU can be free earlier. A new job with a higher priority can
+also push it back. Times are the cluster's local time.
 
 ## Running a task
 
