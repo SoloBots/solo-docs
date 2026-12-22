@@ -199,9 +199,10 @@ solo ml run --local dinov3-embed --dry-run           # show the command only
 
 Nothing is uploaded and the outputs stay in the task folder, so there is
 nothing to `pull`. The command gets the task's `[env]` plus `SOLO_TASK`,
-`SOLO_GIT_SHA` and `SOLO_RUN_ID=local`, and your own environment (for
-example `HF_TOKEN`). Without `MLFLOW_TRACKING_URI` in your environment,
-MLflow logs to `mlruns/` in the task folder. The Slurm options (`--time`,
+`SOLO_GIT_SHA` and `SOLO_RUN_ID=local`, your own environment (for example
+`HF_TOKEN`) and the variables in
+[`[local.env]`](configuration.md#local-environment-variables). Without
+`MLFLOW_TRACKING_URI` in either, MLflow logs to `mlruns/` in the task folder. The Slurm options (`--time`,
 `--gpus`, `--partition`, `--sync`, `--follow`) don't apply.
 
 ## Watching and managing runs
@@ -237,8 +238,6 @@ The simulator and the robot never fetch a policy from MLflow. They run the
 `policy.onnx` that is checked in to solo-core. `solo ml promote` puts it there:
 
 ```sh
-export MLFLOW_TRACKING_URI=https://mlflow.example.org   # e.g. in ~/.bashrc
-
 solo ml promote f411b017b522408997a9f3777bcb4fc9   # MLflow run id
 solo ml promote rl-k1-walk/20261217-12             # solo's run id, a unique start is enough
 solo ml promote rl-k1-walk                         # the task's newest cluster run
@@ -249,8 +248,9 @@ The policy is `policy/policy.onnx` of the run in MLflow. `solo` downloads it
 from the MLflow server and does not connect to the cluster, so it also works
 after `solo ml clean` removed the run. A Slurm job id works as well.
 
-Access comes from the environment variables that MLflow itself uses, on the
-machine where you run `solo`:
+Access comes from the environment variables that MLflow itself uses. Put them in
+[`[local.env]`](configuration.md#local-environment-variables) in config.toml, or
+export them in your shell, which wins:
 
 | Variable | |
 | --- | --- |

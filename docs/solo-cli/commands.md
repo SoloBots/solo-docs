@@ -9,7 +9,7 @@ icon: lucide/book-open
 | `solo`                    | Start an [interactive session](interactive.md)                |
 | `solo init`               | [Set up the machine and the repositories](init.md)            |
 | `solo install`            | [Alias `solo` to the release build](installation.md#alias-to-your-clone) in `~/.bashrc` |
-| `solo config`             | Show the workspace and every registered repository            |
+| `solo config`             | Show the workspace, repositories and which env vars are set   |
 | `solo config path`        | Print the location of the [config file](configuration.md)     |
 | `solo core status`        | Show where solo-core is checked out and its git state         |
 | `solo core build`         | [Cross compile solo-core](core.md) for the robot              |

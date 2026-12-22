@@ -43,6 +43,23 @@ MLFLOW_TRACKING_URI = "https://mlflow.example.org"
 | `sync_on_login` | Run `uv sync` on the login node before submitting (compute nodes offline)    |
 | `[hpc.env]`     | Environment variables for every job. Keep secrets in `~/.config/solo-ml/env` on the cluster instead |
 
+## Local environment variables
+
+`[local.env]` holds environment variables for the `solo ml` commands that work
+on your own machine: [`solo ml promote`](ml.md#promoting-a-policy) and
+[`solo ml run --local`](ml.md#running-a-task-on-your-own-machine).
+
+```toml title="config.toml"
+[local.env]
+MLFLOW_TRACKING_URI = "https://mlflow.example.org"
+MLFLOW_TRACKING_USERNAME = "<user>"
+MLFLOW_TRACKING_PASSWORD = "<password>"
+```
+
+A variable that is set in your shell wins over the one here. These values never
+go to the cluster. They are stored as plain text, so keep the file to yourself
+(`chmod 600 ~/.config/solo/config.toml`).
+
 ## Location
 
 The first of these that applies wins:
@@ -60,8 +77,19 @@ solo config path
 ## Viewing and changing it
 
 ```sh
-solo config        # workspace and every registered repository
+solo config        # workspace, repositories and which env vars are set
 ```
+
+It lists the variables of `[hpc.env]` and `[local.env]` by name and never shows
+their values. It warns if `MLFLOW_TRACKING_URI`, `MLFLOW_TRACKING_USERNAME` or
+`MLFLOW_TRACKING_PASSWORD` is not in `[hpc.env]`. The last two are fine to leave
+out if they are in `~/.config/solo-ml/env` on the cluster, which `solo` can't
+see from your machine.
+
+!!! warning "Keep the password out of `[hpc.env]`"
+
+    Everything in `[hpc.env]` is written into the job script, and the job script
+    is saved to MLflow with the run. `solo config` warns if the password is there.
 
 You can edit the file by hand, but `solo init --repo NAME=PATH` is safer: it
 checks that the folder exists and is a git repository, and warns if its
