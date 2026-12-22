@@ -237,22 +237,43 @@ The simulator and the robot never fetch a policy from MLflow. They run the
 `policy.onnx` that is checked in to solo-core. `solo ml promote` puts it there:
 
 ```sh
-solo ml promote rl-k1-walk/20261217-12      # a run (prefix of the run id is enough)
-solo ml promote rl-k1-walk --name k1-walk   # another folder under models/
-solo ml promote --file ~/Downloads/policy.onnx --name rl-k1-walk --run-id 20261217-120000-abc
+export MLFLOW_TRACKING_URI=https://mlflow.example.org   # e.g. in ~/.bashrc
+
+solo ml promote f411b017b522408997a9f3777bcb4fc9   # MLflow run id
+solo ml promote rl-k1-walk/20261217-12             # solo's run id, a unique start is enough
+solo ml promote rl-k1-walk                         # the task's newest cluster run
+solo ml promote rl-k1-walk --name k1-walk          # another folder under models/
 ```
 
-It writes `solo-core/models/<name>/policy.onnx` (by default `<name>` is the run's
-task) and a `provenance.toml` with the run id, Slurm job, solo-ml commit,
-training command and the file's sha256. Commit both in solo-core. Whoever runs
-that solo-core commit gets exactly that policy, and the provenance file tells
-you which run to look up in MLflow.
+The policy is `policy/policy.onnx` of the run in MLflow. `solo` downloads it
+from the MLflow server and does not connect to the cluster, so it also works
+after `solo ml clean` removed the run. A Slurm job id works as well.
 
-The run's policy is the `policy.onnx` in `logs/<run id>/` of its folder on the
-cluster. Once `solo ml clean` has removed the run, download `policy/policy.onnx`
-from the run in MLflow and promote it with `--file`. Pass the run's name with
-`--run-id` so `provenance.toml` still says where the policy comes from: a file
-alone only gets its name and sha256 recorded, not the job, commit or command.
+Access comes from the environment variables that MLflow itself uses, on the
+machine where you run `solo`:
+
+| Variable | |
+| --- | --- |
+| `MLFLOW_TRACKING_URI` | The server, required |
+| `MLFLOW_TRACKING_USERNAME`, `MLFLOW_TRACKING_PASSWORD` | If the server needs a login |
+| `MLFLOW_TRACKING_TOKEN` | Or a token instead |
+
+The `[hpc.env]` table and `~/.config/solo-ml/env` on the cluster are only for the
+jobs. If a variable is missing, `solo` says which one.
+
+It writes `solo-core/models/<name>/policy.onnx` (by default `<name>` is the run's
+task) and a `provenance.toml` with the run id, MLflow run id, Slurm job, solo-ml
+commit, training command and the file's sha256. The command is missing for runs
+that did not [save their run folder to MLflow](https://github.com/SoloBots/solo-ml#deleting-run-folders).
+Commit both files in solo-core. Whoever runs that solo-core commit gets exactly
+that policy, and the provenance file tells you which run to look up in MLflow.
+
+`--file` promotes a policy that is not in MLflow. Then only the file's name and
+sha256 are recorded, plus the `--run-id` you give:
+
+```sh
+solo ml promote --file ~/Downloads/policy.onnx --name rl-k1-walk --run-id 20261217-120000-abc
+```
 
 The policy says in its metadata which `policy_interface` it needs (see the
 rl-k1-walk README). The runtime refuses a policy it can't run, so promoting
