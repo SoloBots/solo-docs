@@ -13,6 +13,7 @@ and submitted an `sbatch` script by hand.
 solo ml setup                       # once: cluster login and folders
 solo ml check                       # test the connection
 solo ml list                        # tasks in your solo-ml checkout
+solo ml queue                       # is the robocup partition free?
 solo ml run rl-k1-walk              # upload a snapshot and submit the job
 solo ml logs rl-k1-walk -f          # follow the job's log
 solo ml status                      # every run and the state of its job
@@ -116,6 +117,42 @@ same format, such as `partition = "robocup"` and the shared sbatch template
 To add a task, copy one of the dummy tasks, change `train.py` and the
 dependencies (`uv add ...` inside the task folder), and check it with
 `solo ml run <task> --dry-run`.
+
+## Checking if the partition is free
+
+```sh
+solo ml queue                       # the robocup partition
+solo ml queue --partition <name>    # another one
+```
+
+It prints each `sinfo` and `squeue` command it runs on the cluster, with what
+the command found right below it, and then the answer (commands shortened here):
+
+```text
+$ sinfo -p robocup ...
+  node gpu1 (mixed): 1 of 2 GPUs in use
+
+$ squeue -p robocup ...
+  no jobs in robocup
+
+✅ robocup is free: 1 of 2 GPUs available now
+   No robocup job is running. The rest is used by jobs from outside robocup on the same nodes.
+```
+
+A **node** is one computer of the cluster. A **partition** is a queue that hands
+out jobs to a set of nodes, and a node can belong to several partitions. So a
+GPU in a robocup node can be in use although no robocup job is running. `solo`
+only looks at those other jobs when no GPU is left. It then also runs
+`squeue -w <nodes>` to find out when they end.
+
+"Free" means that a GPU is unused on a node that still has a CPU and memory
+left. A task that asks for more CPUs or memory than that still has to wait. For
+a partition without GPUs, `solo` counts CPUs instead, and the output says so.
+
+The estimate comes from the time limits of the running jobs and from the start
+times Slurm has planned for the waiting ones. Jobs often finish before their
+time limit, so a GPU can be free earlier. A new job with a higher priority can
+also push it back. Times are the cluster's local time.
 
 ## Running a task
 
