@@ -65,6 +65,7 @@ can find them.
 | `solo-cli`        | This tool                                       |
 | `solo-docs`       | Team documentation                              |
 | `solo-core`       | Monolithic robot control software               |
+| `solo-ml`         | Training tasks that run on the HPC cluster      |
 | `GameController`  | Official RoboCup Humanoid League GameController |
 
 The SoloBots repositories are cloned over SSH, so you need an

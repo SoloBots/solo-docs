@@ -13,10 +13,9 @@ and submitted an `sbatch` script by hand.
 solo ml setup                       # once: cluster login and folders
 solo ml check                       # test the connection
 solo ml list                        # tasks in your solo-ml checkout
-solo ml queue                       # is the robocup partition free?
 solo ml run rl-k1-walk              # upload a snapshot and submit the job
 solo ml logs rl-k1-walk -f          # follow the job's log
-solo ml status                      # every run and the state of its job
+solo ml status                      # every run, its job, and if the partition is free
 solo ml pull rl-k1-walk             # download the run's outputs
 solo ml promote rl-k1-walk          # pin the run's policy.onnx in solo-core
 solo ml clean                       # delete old finished runs
@@ -121,14 +120,17 @@ dependencies (`uv add ...` inside the task folder), and check it with
 ## Checking if the partition is free
 
 ```sh
-solo ml queue                       # the robocup partition
-solo ml queue --partition <name>    # another one
+solo ml status                      # the robocup partition
+solo ml status --partition <name>   # another one
 ```
 
-It prints each `sinfo` and `squeue` command it runs on the cluster, with what
-the command found right below it, and then the answer (commands shortened here):
+Below the [list of runs](#watching-and-managing-runs), `solo ml status` prints
+each `sinfo` and `squeue` command it runs on the cluster, with what the command
+found right below it, and then the answer (commands shortened here):
 
 ```text
+  rl-cartpole-dummy/20261210-210000-abc12345    123456    3d ago  ✅ COMPLETED after 00:12:31
+
 $ sinfo -p robocup ...
   node gpu1 (mixed): 1 of 2 GPUs in use
 
@@ -212,7 +214,7 @@ id is enough), a task name for its newest run, or a Slurm job id. Without one
 they use the newest run.
 
 ```sh
-solo ml status                    # newest 15 runs, --all for every run
+solo ml status                    # newest 15 runs (--all for every run), then the partition
 solo ml status yolo-ball-dummy    # runs of one task
 solo ml logs -n 50                # last 50 lines of the newest run
 solo ml logs 123456 -f            # follow the log of job 123456
