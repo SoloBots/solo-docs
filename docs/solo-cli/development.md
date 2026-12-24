@@ -16,7 +16,8 @@ cargo fmt                  # format
 cargo clippy --all-targets -- -D warnings
 ```
 
-CI runs formatting, clippy and the tests on every pull request. Install the
+CI runs `cargo fmt --check`, the clippy command above and `cargo test` on every
+pull request and every push to `main`. Install the
 [pre-commit](https://pre-commit.com) hooks to catch problems before you push:
 
 ```sh
@@ -31,19 +32,34 @@ pre-commit install
 ## Project layout
 
 ```text
+build.rs                   the version for `solo --version`, from `git describe`
 src/
-├── main.rs            entry point and error reporting
-├── shell.rs           interactive `solo>` session
-├── config.rs          loading and saving the config file
-├── repos.rs           the list of team repositories and git helpers
-├── commands/          one module per subcommand
-│   ├── init.rs
-│   ├── config.rs
-│   ├── core.rs        `solo core build` and `deploy`
-│   ├── robot.rs       `solo robot init` and `check`
-│   └── gc.rs          GameController packet parser and listener
-├── robot/             solo-core file manifest and the SSH client
-└── ui/                prompts and the folder picker
+├── main.rs                entry point and error reporting
+├── shell.rs               interactive `solo>` session and its history
+├── interrupt.rs           Ctrl+C in the interactive session stops a command, not `solo`
+├── config.rs              loading and saving the config file
+├── repos.rs               the list of team repositories and git helpers
+├── commands/              one module per subcommand: arguments and output
+│   ├── init.rs            `solo init`
+│   ├── install.rs         `solo install`
+│   ├── config.rs          `solo config`
+│   ├── core.rs            `solo core status`, `build` and `deploy`
+│   ├── robot.rs           `solo robot init` and `check`
+│   ├── ml.rs              `solo ml`
+│   └── gc.rs              GameController packet parser and listener
+├── ml/                    solo-ml tasks and runs, used by `commands/ml.rs`
+│   ├── task.rs            `task.toml` files and rendering their sbatch scripts
+│   ├── snapshot.rs        packing a solo-ml checkout for a run
+│   ├── runs.rs            run folders on the cluster and what `clean` removes
+│   ├── queue.rs           how busy a Slurm partition is, for `solo ml status`
+│   ├── mlflow.rs          runs and their files from the MLflow REST API
+│   └── promote.rs         pinning a policy in `solo-core/models/`
+├── robot/                 talking to a robot (and the cluster)
+│   ├── files.rs           the `[[files]]` entries both solo-core manifests use
+│   ├── init_manifest.rs   `config/init/init_manifest.toml`, for `solo robot`
+│   ├── deploy_manifest.rs `robot/deploy.toml`, for `solo core build` and `deploy`
+│   └── ssh.rs             SSH client for commands and file copies
+└── ui/                    prompts and the folder picker
 ```
 
 ## Finding repositories

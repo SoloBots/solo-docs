@@ -5,9 +5,9 @@ icon: lucide/terminal
 # solo-cli
 
 `solo` is the command line hub for the SoloBots robot software. It sets up a
-development machine, keeps track of where the team's repositories live, copies
-setup files to robots and will grow into the one place to build and deploy
-code to the robots.
+development machine, keeps track of where the team's repositories live, sets
+up robots, builds and deploys solo-core to them and trains the solo-ml tasks
+on the HPC cluster.
 
 ```text
 $ solo init --workspace ~/solobots
@@ -44,9 +44,14 @@ $ solo init --workspace ~/solobots
 
     `solo robot init` and `solo robot check` over SSH.
 
+-   :lucide-hammer: __[Building and deploying solo-core](core.md)__
+
+    `solo core build` and `solo core deploy` to a robot.
+
 -   :lucide-brain-circuit: __[Training on the HPC cluster](ml.md)__
 
-    `solo ml`: submit solo-ml tasks to Slurm, follow them and clean up.
+    `solo ml`: submit solo-ml tasks to Slurm, follow them, promote policies
+    and clean up.
 
 -   :lucide-square-terminal: __[Interactive session](interactive.md)__
 
