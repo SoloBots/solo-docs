@@ -16,6 +16,7 @@ icon: lucide/book-open
 | `solo core deploy`        | Build solo-core and copy it to a robot over SSH               |
 | `solo robot init`         | [Copy the robot files](robot.md) from solo-core over SSH      |
 | `solo robot check`        | Check which of those files are present on a robot             |
+| `solo robot export-engine` | [Build a TensorRT engine](robot.md#yolo-models-to-tensorrt-engines) from a YOLO `.pt` on a robot |
 | `solo ml setup`           | Save the [HPC cluster](ml.md) login and folders               |
 | `solo ml check`           | Test the cluster connection, Slurm and uv                     |
 | `solo ml list`            | List the training tasks in solo-ml                            |
@@ -58,6 +59,17 @@ command.
 | `-p, --port`     | SSH port, 22 by default                         |
 | `-i, --identity` | Log in with a private key instead of a password |
 | `--dry-run`      | Only list the files (`init` only)               |
+
+## `solo robot export-engine [MODEL]`
+
+`MODEL` is a model in solo-core's `models/vision` (`yolo26n` or `yolo26n.pt`) or a
+path to a `.pt` file; without it, the only model there is used, or you pick one.
+Takes the connection flags of `solo robot init` and:
+
+| Flag            | Effect                                                    |
+| --------------- | --------------------------------------------------------- |
+| `--fp32`        | Build an FP32 engine instead of FP16                      |
+| `--imgsz N`     | Input image size of the engine (default: the training size) |
 
 ## `solo core deploy`
 

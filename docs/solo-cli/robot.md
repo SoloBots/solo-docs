@@ -7,6 +7,7 @@ icon: lucide/bot
 `solo robot init` copies the files a robot needs (sounds, configs, the USB
 "brainwasher" script and its systemd/udev setup) from your solo-core checkout
 to a robot over SSH. `solo robot check` tells you which of them are there.
+`solo robot export-engine` turns a YOLO model into a TensorRT engine on a robot.
 
 ```sh
 solo robot init --dry-run           # list what would be copied
@@ -69,9 +70,39 @@ see [`solo core`](core.md).
    `install`, setting the requested permissions.
 4. Entries marked `root = true` and the `after` commands run through `sudo`.
 
+## YOLO models to TensorRT engines
+
+Vision models trained with [ultralytics](https://docs.ultralytics.com) are `.pt`
+files in solo-core's `models/vision` folder. On the robot they run as TensorRT
+engines, and an engine only works on the GPU and TensorRT version it was built
+with, so it is built on the robot itself:
+
+```sh
+solo robot export-engine -H 192.168.10.41            # the only model, or pick one
+solo robot export-engine yolo26n -H 192.168.10.41    # models/vision/yolo26n.pt
+solo robot export-engine yolo26n --imgsz 480 --fp32  # other build options
+```
+
+1. The `.pt` is uploaded to a temporary folder on the robot.
+2. The robot's system `python3`, which has ultralytics, runs the equivalent of
+   `YOLO("yolo26n.pt").export(format="engine", device=0, half=True)`. Its output
+   is shown as it runs; the build takes a few minutes.
+3. The engine is copied back to `models/vision/yolo26n.engine`, next to the
+   `.pt`, and the temporary folder is removed.
+
+A `yolo26n.engine.toml` next to the engine records where it came from: the `.pt`
+and both sha256 sums, the robot, the build options and the robot's GPU, L4T
+(JetPack), TensorRT, torch and ultralytics versions. After a JetPack or TensorRT
+update on the robots, build the engine again.
+
+!!! tip "Out of GPU memory?"
+
+    Building an engine needs a lot of GPU memory. If it fails, stop the robot
+    program and try again.
+
 ## Options
 
-Both `init` and `check` accept:
+`init`, `check` and `export-engine` accept:
 
 | Flag             | Effect                                          |
 | ---------------- | ----------------------------------------------- |
