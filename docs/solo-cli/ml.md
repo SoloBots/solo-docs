@@ -73,12 +73,12 @@ exists. If uv is missing, install it on the cluster with
 ## Tasks
 
 A task is a folder in `solo-ml/tasks/` with a `task.toml`. Each task is its own
-uv project (`pyproject.toml` and `uv.lock`), so YOLO and RL tasks can use
-different dependencies.
+uv project (`pyproject.toml` and `uv.lock`), so vision and RL tasks can use
+different dependencies. An example with every table:
 
-```toml title="tasks/yolo-ball-dummy/task.toml"
-description = "YOLO11n detection on coco8, a stand-in for the ball detector"
-command = "python train.py --epochs 3" # (1)!
+```toml title="tasks/<name>/task.toml"
+description = "What the task does, shown by solo ml list"
+command = "python train.py --iterations 1000" # (1)!
 
 [slurm] # (2)!
 time = "00:30:00"
@@ -113,9 +113,15 @@ same format, such as `partition = "robocup"` and the shared sbatch template
 `slurm/job.sbatch`. A task can bring its own template with
 `template = "job.sbatch"`.
 
-To add a task, copy one of the dummy tasks, change `train.py` and the
-dependencies (`uv add ...` inside the task folder), and check it with
-`solo ml run <task> --dry-run`.
+To add a task:
+
+1. Copy the task folder that is closest to yours, for example `dinov3-embed` for
+   working on images or `rl-k1-getup-front` for RL, without what git ignores in it
+   (`.venv`, datasets, outputs).
+2. Change `name` in `pyproject.toml`, the code, and the dependencies with
+   `uv add ...` inside the folder. This also updates `uv.lock`, which the job needs.
+3. Change `task.toml`.
+4. Check it with `solo ml run <task> --dry-run`.
 
 ## Checking if the partition is free
 
@@ -129,7 +135,7 @@ each `sinfo` and `squeue` command it runs on the cluster, with what the command
 found right below it, and then the answer (commands shortened here):
 
 ```text
-  rl-cartpole-dummy/20261210-210000-abc12345    123456    3d ago  ✅ COMPLETED after 00:12:31
+  sam3-segment/20261210-210000-abc12345    123456    3d ago  ✅ COMPLETED after 00:12:31
 
 $ sinfo -p robocup ...
   node gpu1 (mixed): 1 of 2 GPUs in use
@@ -159,10 +165,10 @@ also push it back. Times are the cluster's local time.
 ## Running a task
 
 ```sh
-solo ml run rl-cartpole-dummy
-solo ml run rl-cartpole-dummy -- --iterations 100   # extra arguments for the command
-solo ml run yolo-seg-dummy --time 04:00:00 --gpus 2
-solo ml run yolo-seg-dummy --dry-run                # show the script and files only
+solo ml run rl-k1-kick
+solo ml run rl-k1-kick -- --iterations 100       # extra arguments for the command
+solo ml run sam3-segment --time 04:00:00         # another time limit than in task.toml
+solo ml run sam3-segment --dry-run               # show the script and files only
 ```
 
 What happens:
@@ -215,11 +221,11 @@ they use the newest run.
 
 ```sh
 solo ml status                    # newest 15 runs (--all for every run), then the partition
-solo ml status yolo-ball-dummy    # runs of one task
+solo ml status rl-k1-kick         # runs of one task
 solo ml logs -n 50                # last 50 lines of the newest run
 solo ml logs 123456 -f            # follow the log of job 123456
-solo ml cancel rl-cartpole-dummy  # scancel the newest run of a task
-solo ml pull yolo-ball-dummy/20261210-21 --path tasks/yolo-ball-dummy/runs
+solo ml cancel rl-k1-kick         # scancel the newest run of a task
+solo ml pull rl-k1-kick/20261210-21 --path tasks/rl-k1-kick/logs
 ```
 
 `solo ml pull` downloads to `solo-ml/pulled/<task>/<run id>/` (git ignores it)
@@ -296,7 +302,7 @@ solo ml clean --dry-run                    # show what would be deleted
 solo ml clean                              # asks before deleting
 solo ml clean --older-than 1d --keep 3 -y  # no prompt
 solo ml clean --venv-only                  # only drop the .venv, keep logs and outputs
-solo ml clean rl-cartpole-dummy            # one task only
+solo ml clean rl-k1-kick                   # one task only
 ```
 
 Runs whose upload or submission failed count as finished and are cleaned up
