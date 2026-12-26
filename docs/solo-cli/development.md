@@ -45,9 +45,10 @@ src/
 │   ├── config.rs          `solo config`
 │   ├── core.rs            `solo core status`, `build` and `deploy`
 │   ├── robot.rs           `solo robot init` and `check`
-│   ├── ml.rs              `solo ml`
+│   ├── ml/                `solo ml`, one file per subcommand
+│   │   └── cluster.rs     logging in to the cluster and running commands there
 │   └── gc.rs              GameController packet parser and listener
-├── ml/                    solo-ml tasks and runs, used by `commands/ml.rs`
+├── ml/                    solo-ml tasks and runs, used by `commands/ml/`
 │   ├── task.rs            `task.toml` files and rendering their sbatch scripts
 │   ├── snapshot.rs        packing a solo-ml checkout for a run
 │   ├── runs.rs            run folders on the cluster and what `clean` removes
