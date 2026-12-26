@@ -15,7 +15,7 @@ icon: lucide/book-open
 | `solo core build`         | [Cross compile solo-core](core.md) for the robot              |
 | `solo core deploy`        | Build solo-core and copy it to a robot over SSH               |
 | `solo robot init`         | [Copy the robot files](robot.md) from solo-core over SSH      |
-| `solo robot check`        | Check which of those files are present on a robot             |
+| `solo robot check`        | Check that those files on a robot match your checkout         |
 | `solo robot export-engine` | [Build a TensorRT engine](robot.md#yolo-models-to-tensorrt-engines) from a YOLO `.pt` on a robot |
 | `solo ml setup`           | Save the [HPC cluster](ml.md) login and folders               |
 | `solo ml check`           | Test the cluster connection, Slurm and uv                     |

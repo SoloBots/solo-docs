@@ -6,13 +6,14 @@ icon: lucide/bot
 
 `solo robot init` copies the files a robot needs (sounds, configs, the USB
 "brainwasher" script and its systemd/udev setup) from your solo-core checkout
-to a robot over SSH. `solo robot check` tells you which of them are there.
+to a robot over SSH. `solo robot check` tells you which of them are missing
+or differ from your checkout.
 `solo robot export-engine` turns a YOLO model into a TensorRT engine on a robot.
 
 ```sh
 solo robot init --dry-run           # list what would be copied
 solo robot init -H 192.168.10.41    # asks for the password of `booster`
-solo robot check -H 192.168.10.41   # verify the files are there
+solo robot check -H 192.168.10.41   # compare the files with your checkout
 ```
 
 !!! warning "Set up solo-core first"
@@ -69,6 +70,19 @@ see [`solo core`](core.md).
 3. Files are uploaded to a temporary folder and then moved into place with
    `install`, setting the requested permissions.
 4. Entries marked `root = true` and the `after` commands run through `sudo`.
+
+`solo robot check` changes nothing on the robot. It compares the SHA-256 checksum of every
+file with the one in your solo-core checkout, uncommitted changes included, and shows:
+
+| | Meaning |
+| --- | --- |
+| ✅ | same content as in your checkout |
+| 🔄 | different content: outdated, changed on the robot, or from another branch |
+| ❌ | missing on the robot |
+| ❓ | could not be read by the user you log in with |
+
+Unless every file is ✅, it exits with an error; run `solo robot init` to copy the files
+again. Permissions are not compared.
 
 ## YOLO models to TensorRT engines
 
