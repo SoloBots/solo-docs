@@ -88,6 +88,7 @@ config/
   general/motion.toml          walking_enabled = false              (in git)
   general/modules.toml         which modules run on the robot       (in git)
   general/field.toml           which field file is used             (in git)
+  general/log_writer.toml      what is written to the log           (in git)
   fields/*.toml                one file per field, see The field    (in git)
   platform/sim2d/modules.toml  what differs in the 2D simulator     (in git)
   platform/sim3d/*.toml        what differs in the 3D simulator     (in git)
@@ -113,6 +114,26 @@ The command line wins over every file:
 
 The behavior reads the numbers as `player_info.player_number` and
 `player_info.team_number`.
+
+## What the robot logs
+
+The robot writes one log file per start, `logs/cognition_<time>.log`.
+`config/general/log_writer.toml` has a switch for each representation that can be
+logged. All are on by default. To change some on one robot only, list just those in
+`config/private/log_writer.toml` on the robot:
+
+```toml title="config/private/log_writer.toml"
+ball_percept = false
+```
+
+`frame_info` is always logged, and `behavior_trace` also switches the behavior program,
+which is needed to read the trace.
+
+!!! warning "Keep the behavior's inputs on"
+    With everything the behavior reads in the log, it can be run again on a recorded game
+    (see [Reading the behavior from logs](../yabsl/tools.md#reading-the-behavior-from-logs)).
+    If one input is off, that no longer works for this log, and it cannot be added
+    afterwards. The program prints a warning at the start then.
 
 ## In the 3D simulator
 

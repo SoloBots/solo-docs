@@ -142,6 +142,6 @@ frame 1  t=0.014s  agent soccer
 Because the engine only uses `frame_info.time_ms` as its clock, running a program from
 the start of a log on the logged inputs gives the same decisions as on the robot. A
 changed behavior can be tested against a recorded game as long as everything it reads
-is in the log: `CognitionLogFrame` holds the representations that make up
-`BehaviorInput` (except `motion_info` so far), and the trace only holds the inputs the
-recorded behavior actually read.
+is in the log. By default that is all of `BehaviorInput`; `log_writer.toml` can switch
+representations off (see [What the robot logs](../solo-core/robot.md#what-the-robot-logs)).
+The trace is not enough, it only holds the inputs the recorded behavior actually read.
