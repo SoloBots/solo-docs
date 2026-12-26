@@ -10,7 +10,7 @@ and on the robot.
 
 | Tool | Where | What it does |
 |------|-------|--------------|
-| `yabslc` | `src/bin/yabslc.rs` | compiles `behavior/*.yabsl` into `behavior/behavior.ybc` |
+| `yabslc` | `src/bin/yabslc.rs` | compiles `behavior/**/*.yabsl` into `config/behavior.ybc` |
 | debug server | port 5401 on the robot | `behavior:reload`, `behavior:agent <name>` |
 | YABSL editor | `tools/yabsl-editor` | editing with live errors, completion and graphs |
 | 2D simulator (sim2d) | `tools/sim2d` | 2D games of two teams in a window or the browser, hot reload, replays, game API |
@@ -19,8 +19,8 @@ and on the robot.
 ## Changing the behavior on a robot
 
 ```sh
-cargo run --bin yabslc                                   # behavior/*.yabsl -> behavior/behavior.ybc
-scp behavior/behavior.ybc booster@<robot-ip>:solo/behavior/
+cargo run --bin yabslc                                   # behavior/**/*.yabsl -> config/behavior.ybc
+scp config/behavior.ybc booster@<robot-ip>:solo/config/
 echo "behavior:reload" | nc -q 2 <robot-ip> 5401          # answers "loaded ..." or the error
 echo "behavior:agent stand" | nc -q 2 <robot-ip> 5401     # run another agent
 ```
@@ -55,7 +55,8 @@ every edit:
   functions,
 - the right panel shows the state machine of the option under the cursor, or the
   graph of which options call which,
-- **Compile behavior.ybc** (Ctrl/Cmd+B) saves all files and writes the file to upload.
+- **Compile behavior.ybc** (Ctrl/Cmd+B) saves all files and writes the file to upload,
+  `config/behavior.ybc`.
 
 It is a separate crate, so `cargo build` in solo-core does not need it. It needs a
 recent Rust (1.100 works) and, on Linux, the X11/Wayland and Vulkan development
@@ -132,11 +133,16 @@ python tools/print_behavior.py logs/cognition_<time>.log 100 120
 
 ```text
 frame 1  t=0.014s  agent soccer
-  play_soccer() -> wait  [option 0 ms, state 0 ms]
-    if (fall_down_state.fallen) = false   behavior/play_soccer.yabsl:5
-    if (game_control_data.state == GAME_STATE_PLAYING) = false   behavior/play_soccer.yabsl:11
-  inputs: fall_down_state.fallen=false, game_control_data.state=GAME_STATE_INITIAL
+  soccer_agent() -> normal_soccer  [option 0 ms, state 0 ms]
+    if (game_control_data.game_phase == GAME_PHASE_PENALTY_SHOOT_OUT) = false   behavior/agents/soccer_agent.yabsl:6
+    play_soccer() -> stand  [option 0 ms, state 0 ms]
+      if (fall_down_state.fallen) = false   behavior/options/game/play_soccer.yabsl:6
+      if (game_control_data.state == GAME_STATE_READY) = false   behavior/options/game/play_soccer.yabsl:8
+      if (game_control_data.state == GAME_STATE_SET) = false   behavior/options/game/play_soccer.yabsl:10
+      if (game_control_data.state == GAME_STATE_PLAYING) = false   behavior/options/game/play_soccer.yabsl:12
+  inputs: game_control_data.game_phase=GAME_PHASE_NORMAL, fall_down_state.fallen=false, game_control_data.state=GAME_STATE_INITIAL
   motion_request.motion = MOTION_TYPE_STAND  by play_soccer
+  head_request.mode = HEAD_MODE_FORWARD  by play_soccer
 ```
 
 Because the engine only uses `frame_info.time_ms` as its clock, running a program from

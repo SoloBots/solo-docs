@@ -26,7 +26,7 @@ control yet.
 
 In READY the robot will later localize while it looks around and then walk to its
 kick-off position. In PLAYING player 1 keeps the goal and every other player is a
-striker (`behavior/play_by_number.yabsl`); roles will replace this.
+striker (`behavior/options/roles/play_by_number.yabsl`); roles will replace this.
 
 **Walking is switched off** in `config/general/motion.toml`
 (`walking_enabled = false`): when the behavior asks to walk, the robot stands and only
@@ -76,7 +76,7 @@ solo core deploy -H 192.168.10.102 --player 3 --team 4
 
 This writes `config/private/player.toml` on the robot (the `[player]` table of
 `robot/deploy.toml` says where). Without `--player`, the number on the robot stays as
-it is. `robot/robots.cfg` is not involved: it only maps each robot's hardware id to its
+it is. `config/init/robots.cfg` is not involved: it only maps each robot's hardware id to its
 IP address for `solo robot init`.
 
 The config is layered like NaoTH's `Config/` folder. A later folder replaces single

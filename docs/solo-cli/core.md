@@ -68,8 +68,8 @@ target = "/home/booster/solo/solo"
 mode = "755"
 
 [[files]]
-source = "behavior/behavior.ybc"
-target = "/home/booster/solo/behavior/behavior.ybc"
+source = "config/behavior.ybc"
+target = "/home/booster/solo/config/behavior.ybc"
 
 [[files]]
 source = "config/general"                   # (5)!
@@ -82,7 +82,7 @@ target = "/home/booster/solo/config/private/player.toml" # (6)!
 1.  The robot's Rust target. Its linker is set in `.cargo/config.toml`.
 2.  Built with `cargo build --release --target <target> --bin <name>`.
 3.  Run on your machine from the root of solo-core after `cargo build`, here to
-    compile `behavior/*.yabsl`. They run without a shell, so they behave the
+    compile `behavior/` into `config/behavior.ybc`. They run without a shell, so they behave the
     same on every system.
 4.  `[[files]]` work exactly like in the [init manifest](robot.md#what-gets-copied),
     and may point at build results in `target/`. Unlike the init manifest, there
