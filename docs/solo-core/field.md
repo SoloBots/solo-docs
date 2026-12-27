@@ -22,6 +22,29 @@ play on the same field. The robot prints the field's name at start-up
 A file that doesn't make sense is an error at start-up: an unknown key, a negative size,
 a penalty area wider than the field, corner arcs bigger than the field, and so on.
 
+## Another ball size
+
+The ball belongs to the field file. To play with another FIFA size on the same field, set
+`ball_size` in `config/general/field.toml` (or, for one platform only, in
+`config/platform/<platform>/field.toml`):
+
+```toml
+name = "hsl-2026-middle"
+ball_size = 5
+```
+
+| Size | Radius | Mass | FIFA's limits |
+|---|---|---|---|
+| 3 | 0.097 m | 0.295 kg | 60 - 62 cm, 280 - 310 g |
+| 4 | 0.103 m | 0.37 kg | 63.5 - 66 cm, 350 - 390 g |
+| 5 | 0.110 m | 0.43 kg | 68 - 70 cm, 410 - 450 g |
+
+It replaces the ball of every field file, also of one that a 3D scene names. The robot
+prints the ball at start-up. The 2D simulator has the config built in, so build it again
+after a change.
+
+Train the kick with the same ball: `solo ml run rl-k1-kick -- --ball-size 5`.
+
 ## What a field file holds
 
 Lengths in metres. x points towards the goal on the right, y to the left.
@@ -32,7 +55,7 @@ Lengths in metres. x points towards the goal on the right, y to the left.
 | `[goal]` | `depth`, `width` (between the posts), `height` (below the crossbar), `post_radius` |
 | `[goal_area]`, `[penalty_area]` | `length` (from the goal line), `width` |
 | `[marks]` | `penalty_mark_distance`, `penalty_mark` (`"cross"` or `"dot"`), `center_circle_radius`, `mark_size` (length of a cross or diameter of a dot), `corner_arc_radius` (0 means no corner arcs) |
-| `[ball]` | `radius`, `mass` |
+| `[ball]` | `size` (FIFA size 3, 4 or 5), or `radius` and `mass` for another ball |
 
 There are three files so far:
 
@@ -45,9 +68,7 @@ There are three files so far:
   (2.6 m goals, 5 m penalty area). Older 2D replays and runs are drawn with it.
 
 The behavior has its own copy of the goal positions and the goal width in
-`behavior/field.yabsl`, and the kick is trained with the ball in solo-ml's
-`packages/k1-tasks/src/k1_tasks/kick/ball.py`. Change them too when you play on another
-field or with another ball.
+`behavior/field.yabsl`. Change them too when you play on another field.
 
 ## In the simulators
 
