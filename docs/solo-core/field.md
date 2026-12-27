@@ -5,12 +5,12 @@ Every field we play on is one file in solo-core's `config/fields/`, and
 
 ```toml
 # config/general/field.toml
-name = "hsl-2026-small"
+name = "hsl-2026-middle"
 ```
 
 The robot, the 2D simulator and the 3D simulator all read these files, so they always
 play on the same field. The robot prints the field's name at start-up
-(`Field: HSL 2026 small`). `solo core deploy` copies `config/fields/` to the robot.
+(`Field: HSL 2026 middle`). `solo core deploy` copies `config/fields/` to the robot.
 
 ## A new field for a competition
 
@@ -34,12 +34,20 @@ Lengths in metres. x points towards the goal on the right, y to the left.
 | `[marks]` | `penalty_mark_distance`, `penalty_mark` (`"cross"` or `"dot"`), `center_circle_radius`, `mark_size` (length of a cross or diameter of a dot), `corner_arc_radius` (0 means no corner arcs) |
 | `[ball]` | `radius`, `mass` |
 
-There are two files so far:
+There are three files so far:
 
+- `hsl-2026-middle.toml`: HSL 2026, middle division, where the K1 plays. This is the
+  default. It has the 9 x 6 m field, which the rule book allows for this division, and a
+  FIFA size 4 ball (0.103 m radius, 0.37 kg).
 - `hsl-2026-small.toml`: HSL 2026, small division, from rcssservermj. Not yet checked
-  line by line against the rule book. This is the default.
+  line by line against the rule book.
 - `hsl-kidsize-2024.toml`: the sizes the 2D simulator had built in before field files
   (2.6 m goals, 5 m penalty area). Older 2D replays and runs are drawn with it.
+
+The behavior has its own copy of the goal positions and the goal width in
+`behavior/field.yabsl`, and the kick is trained with the ball in solo-ml's
+`packages/k1-tasks/src/k1_tasks/kick/ball.py`. Change them too when you play on another
+field or with another ball.
 
 ## In the simulators
 
