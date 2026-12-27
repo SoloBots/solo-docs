@@ -63,3 +63,6 @@ The website asks before it deletes. A deleted run cannot be brought back.
 
 Deleting runs does **not** delete simulator builds. Builds are shared by every commit with
 the same simulator code, and new runs reuse them.
+
+How much space builds and runs take is on **Storage and cleanup** (the button above the run
+list). All teams share the builds, so only admins can delete builds and leftover files there.
