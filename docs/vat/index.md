@@ -72,15 +72,17 @@ flowchart TB
 | React app | your browser | All pages. It also plays replays and runs the live 2D game and the 3D field preview as WebAssembly, so these cost the cluster nothing |
 | `frontend` | cluster, a pod | nginx serves the React build and forwards `/api/` to the backend |
 | `backend` | cluster, a pod | Django. Lists commits from GitHub, starts Jobs, follows them, serves results and logs |
+| simulation worker | cluster, a pod | Django too. Collects the results of finished Jobs and starts waiting builds and games |
 | Postgres | cluster | Users, code repositories, simulator builds, runs and games (not the files) |
 | build Job | cluster, namespace `vat2-sim`, one pod per build | Clones one commit and builds the simulators. Up to `VAT_SIM_MAX_PARALLEL_BUILDS` (2) at once |
 | game Job | cluster, namespace `vat2-sim`, one pod per game | Plays one game headless and uploads the result. Up to `VAT_SIM_MAX_PARALLEL_GAMES` (4) at once |
 | SeaweedFS | cluster | Holds builds (`yabsl-sim/<build key>/`) and game results (`games/<game id>/`) |
 | GitHub | github.com | The code (solo-core, your forks, solo-ml) and the container images (ghcr.io) |
 
-There is **no worker process**. The backend reads a Job's state whenever a page asks
-for it, for example while a page waits for a build or a game. A finished Job is recorded
-the next time somebody looks.
+Builds and games go on **while nobody has the page open**. Every 5 seconds, the simulation
+worker records finished Jobs and starts waiting builds and games as soon as a slot is free.
+So you can start a large batch, close the page and look at the results later. An open page
+also asks for the state itself, so it is up to date right away.
 
 ### Who can do what
 
