@@ -10,17 +10,22 @@ December 2026; see
 team 99, play on a 2D field. Each robot runs its YABSL behavior; walking, kicking and
 seeing are simulated simply.
 
-Once a commit's simulator is [built](builds.md), the 2D page offers two ways to use it.
+## Pick the two teams
+
+- **Team 4** plays the commit you select in the list. Its simulator has to be
+  [built](builds.md).
+- **Team 99** plays the same commit, or another one: next to the list, set **Team 99** to
+  *another commit* and pick a repository (also a fork), a branch and a commit. That commit
+  needs no build. Your choice stays when you select another commit for team 4.
+
+Both teams run in the simulator built from team 4's commit, so only the behaviors differ.
+
+Then there are two ways to play.
 
 ## Play a game (in the cluster)
 
 Pick the **game length** (1, 5 or 10 minutes of game time on the referee's clock), a
-**seed**, how many games, and who team 99 is:
-
-- **this commit**: both teams play the same behavior, or
-- **another commit**: team 99 plays the behavior of any commit you can see, also in a fork.
-  Both teams still run in the simulator built from team 4's commit, so only the behaviors
-  differ.
+**seed** and how many games.
 
 **Play a game** creates a run and opens it. With more than one game (up to 50), the games use
 the seeds in a row, and the run shows wins, draws and losses from team 4's view.
