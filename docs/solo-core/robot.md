@@ -155,6 +155,16 @@ simulator's referee sends the GameController packets and the whistle with every 
 (or forwards a real GameController's), so the process needs no other network. Logs go to `logs/<robot>/`. The simulator's `--start-robots` starts one
 process for every robot of the scene.
 
+Both teams play this solo-core with its behavior, unless you give a team something else:
+
+| Option | What it changes for the red team (`--blue-...` for blue) |
+| --- | --- |
+| `--red-behavior FILE` | another compiled behavior, made with `yabslc <folder> -o FILE` |
+| `--red-program FILE` | another program, e.g. an older `solo` or another team's robot code |
+| `--red-folder FOLDER` | the folder that program runs in, with its `config/` |
+
+See `tools/sim3d/server/README.md` in solo-core for examples.
+
 !!! note "`--platform dummy` on a PC"
     The default platform `k1` also works on a PC, and then talks to any robot in the
     same network over DDS. Use `--platform dummy` when you only want to run the
