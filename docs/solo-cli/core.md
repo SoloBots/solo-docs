@@ -75,6 +75,10 @@ target = "/home/booster/solo/config/behavior.ybc"
 source = "config/general"                   # (5)!
 target = "/home/booster/solo/config/general"
 
+[[files]]
+source = "config/fields"
+target = "/home/booster/solo/config/fields"
+
 [player]
 target = "/home/booster/solo/config/private/player.toml" # (6)!
 ```
