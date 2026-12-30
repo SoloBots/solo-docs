@@ -15,6 +15,12 @@ the **2D simulation** or **3D simulation** page.
 Where the repositories come from (shared ones, and your forks with your own GitHub token)
 is set up under **Settings**.
 
+Repositories on a GitLab server, such as the one of HU Berlin, can be added there too:
+choose the server, and for a private project paste a *project access token* with the role
+*Reporter* and the scope `read_api`. The project's maintainers create it in GitLab under
+Settings → Access tokens. Their commits are listed, but simulators can only be built from
+repositories on GitHub.
+
 ## What a build makes
 
 One build makes everything both simulators need for that code:

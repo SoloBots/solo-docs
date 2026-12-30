@@ -71,7 +71,7 @@ flowchart TB
 | --- | --- | --- |
 | React app | your browser | All pages. It also plays replays and runs the live 2D game and the 3D field preview as WebAssembly, so these cost the cluster nothing |
 | `frontend` | cluster, a pod | nginx serves the React build and forwards `/api/` to the backend |
-| `backend` | cluster, a pod | Django. Lists commits from GitHub, starts Jobs, follows them, serves results and logs |
+| `backend` | cluster, a pod | Django. Lists commits from GitHub and GitLab, starts Jobs, follows them, serves results and logs |
 | simulation worker | cluster, a pod | Django too. Collects the results of finished Jobs and starts waiting builds and games |
 | Postgres | cluster | Users, code repositories, simulator builds, runs and games (not the files) |
 | build Job | cluster, namespace `vat2-sim`, one pod per build | Clones one commit and builds the simulators. Up to `VAT_SIM_MAX_PARALLEL_BUILDS` (2) at once |
