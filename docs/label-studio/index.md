@@ -73,7 +73,7 @@ suggests the original repository for forks.
 The cluster doesn't pick up new images by itself, because a new version can change the
 database.
 
-1. If you want the newest upstream version, merge it into the fork first. `FORK.md` has the
+1. If you want the newest upstream version, rebase the fork on it first. `FORK.md` has the
    steps.
 2. Check that there is a recent database backup.
 3. Set `tag` in `labelstudio/values.yaml` of the
