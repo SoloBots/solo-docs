@@ -54,6 +54,7 @@ nav = [
   ]},
   { "Visual Analytics Tool" = [
     "vat/index.md",
+    "vat/log-folders.md",
     { "Simulation" = [
       "vat/builds.md",
       "vat/games-2d.md",

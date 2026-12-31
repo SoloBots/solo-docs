@@ -9,11 +9,12 @@ The Visual Analytics Tool (VAT) is the team's website at
 running **our soccer code in the 2D and 3D simulators**. You start a simulation from the
 website, it runs in the cluster, and you watch the result in the browser.
 
-These pages explain what you can do on the simulation pages and what happens behind each
-button.
+These pages explain where the robots' logs are stored, what you can do on the simulation
+pages and what happens behind each button.
 
 | Page | What it is for |
 | --- | --- |
+| [Log folders](log-folders.md) | How the folders with logs of real games are named |
 | [Simulator builds](builds.md) | Pick a commit, build its simulator, read the build log, rebuild |
 | [2D games](games-2d.md) | Play 2D games and batches, watch replays, try behaviors live in the browser |
 | [3D games](games-3d.md) | Play a 3D game with the walking policy and one robot program per player, then watch the replay |
