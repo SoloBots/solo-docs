@@ -64,6 +64,15 @@ software and get code onto a SoloBots robot.
 
     [:octicons-arrow-right-24: Visual Analytics Tool](vat/index.md)
 
+-   :lucide-tags:{ .lg .middle } __Label Studio__
+
+    ---
+
+    Label images and videos: who can log in, the API, and how to change
+    our fork.
+
+    [:octicons-arrow-right-24: Label Studio](label-studio/index.md)
+
 </div>
 
 ## Repositories
@@ -74,4 +83,5 @@ software and get code onto a SoloBots robot.
 | [solo-docs](https://github.com/SoloBots/solo-docs) | This documentation |
 | [solo-core](https://github.com/SoloBots/solo-core) | Monolithic robot control software |
 | [Visual-Analytics-Tool-2](https://github.com/SoloBots/Visual-Analytics-Tool-2) | The team website (Visual Analytics Tool) |
+| [label-studio](https://github.com/SoloBots/label-studio) | Our fork of Label Studio for labeling images and videos |
 | [GameController](https://github.com/RoboCup-HumanoidSoccerLeague/GameController) | Official RoboCup Humanoid League GameController |
