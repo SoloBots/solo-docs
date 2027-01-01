@@ -66,7 +66,7 @@ flowchart TB
         subgraph server["sim3d server (Python, MuJoCo)"]
             direction LR
             referee["referee<br/>GameController packets,<br/>whistle"]
-            policy["walking policy<br/>policy.onnx in onnxruntime<br/>(policy_runtime.py from solo-ml)"]
+            policy["walking policy<br/>policy.onnx in onnxruntime<br/>(policy_runtime.py next to it)"]
             physics["MuJoCo physics<br/>all K1s, ball, field"]
             recorder["recorder<br/>25 frames per second"]
             policy -- "joint targets" --> physics --> recorder

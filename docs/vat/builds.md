@@ -30,14 +30,14 @@ One build makes everything both simulators need for that code:
 | `yabsl-sim.tar.gz` | the 2D simulator for game Jobs: its WebAssembly and `node/play.mjs` (older commits: the native program and its web view) | 2D game Jobs |
 | `yabsl_sim_wasm.js`, `yabsl_sim_wasm_bg.wasm` | the 2D simulator as WebAssembly | **Watch live** in your browser |
 | `scene3d.xml` | the 3D field and robots as a MuJoCo model | **Preview the field** in your browser |
-| `sim3d.tar.gz` | the 3D game bundle: `solo`, `yabslc`, `sim3d-scene`, the 3D server, `config/`, `models/`, `proto/`, and solo-ml's `policy_runtime.py` | 3D game Jobs |
+| `sim3d.tar.gz` | the 3D game bundle: `solo`, `yabslc`, `sim3d-scene`, the 3D server, `config/`, `models/` (with the walking policy and its `policy_runtime.py`) and `proto/` | 3D game Jobs |
 | `manifest.json` | what the build contains, written last | the backend |
 
 The stored names stay the old ones (`yabsl-sim`) also for commits after the rename to
 `tools/sim2d`, so builds made before it stay valid.
 
 Older commits make fewer files: without `tools/sim3d` there is no 3D part, without
-`tools/sim3d/server` there are no 3D games.
+`tools/sim3d/server` or `models/rl-k1-walk/policy_runtime.py` there are no 3D games.
 
 ## The build key
 
@@ -73,7 +73,7 @@ sequenceDiagram
     API->>S3: presigned upload URLs for this key
     API->>K8s: start a build Job (sim-builder image)
     Note over K8s: clone (init container, sees the token):<br/>git fetch of exactly this commit
-    Note over K8s: build: cargo build, npm build,<br/>wasm-bindgen, sim3d-scene, git fetch of solo-ml
+    Note over K8s: build: cargo build, npm build,<br/>wasm-bindgen, sim3d-scene
     K8s->>S3: upload files, manifest.json last
     loop while the page is open
         Page->>API: GET .../build/ (every 5 s)
@@ -99,8 +99,7 @@ once the Job is gone (finished Jobs are removed after a day).
 
 A ready build is reused, so **Build simulator** does nothing for it. **Rebuild** builds
 it again under the same key and replaces its files. Use it when the builder changed but
-the code did not, for example after a change to the `sim-builder` image, or when solo-ml's
-`policy_runtime.py` changed (the bundle takes solo-ml's `main` at build time).
+the code did not, for example after a change to the `sim-builder` image.
 
 Rebuild is refused while games are queued or running with that build, because they read
 its files.

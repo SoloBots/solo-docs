@@ -273,14 +273,23 @@ It writes `solo-core/models/<name>/policy.onnx` (by default `<name>` is the run'
 task) and a `provenance.toml` with the run id, MLflow run id, Slurm job, solo-ml
 commit, training command and the file's sha256. The command is missing for runs
 that did not [save their run folder to MLflow](https://github.com/SoloBots/solo-ml#deleting-run-folders).
-Commit both files in solo-core. Whoever runs that solo-core commit gets exactly
+
+Some tasks, like rl-k1-walk, also have a `policy_runtime.py`: the code that builds the
+policy's inputs and uses its outputs outside of training. It is copied to the same folder,
+from the solo-ml commit that trained the policy, so the two always match and solo-core
+doesn't need solo-ml. Edit it only in solo-ml. `solo` reads it from your solo-ml checkout
+and fetches the commit if it is missing there. If the run trained with uncommitted changes,
+`solo` warns you, because the copy can't include them.
+
+Commit all these files in solo-core. Whoever runs that solo-core commit gets exactly
 that policy, and the provenance file tells you which run to look up in MLflow.
 
 `--file` promotes a policy that is not in MLflow. Then only the file's name and
-sha256 are recorded, plus the `--run-id` you give:
+sha256 are recorded, plus the `--run-id` you give. Its last part is the solo-ml commit, which
+decides the `policy_runtime.py` that is copied. Without `--run-id` none is copied:
 
 ```sh
-solo ml promote --file ~/Downloads/policy.onnx --name rl-k1-walk --run-id 20261217-120000-abc
+solo ml promote --file ~/Downloads/policy.onnx --name rl-k1-walk --run-id 20261215-092853-fc2a44d0
 ```
 
 The policy says in its metadata which `policy_interface` it needs (see the

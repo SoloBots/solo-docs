@@ -38,7 +38,6 @@ flowchart TB
 
     subgraph github["GitHub"]
         core["solo-core<br/>robot code, simulators,<br/>behaviors, models"]
-        ml["solo-ml<br/>policy runtime"]
     end
 
     subgraph cluster["Kubernetes cluster"]
@@ -61,7 +60,6 @@ flowchart TB
     backend -- "starts, watches,<br/>reads logs" --> gamejob
     backend -- "reads files,<br/>signs upload URLs" --> s3
     buildjob -- "git clone" --> core
-    buildjob -- "git fetch" --> ml
     buildjob -- "uploads build" --> s3
     gamejob -- "downloads build,<br/>uploads results" --> s3
 ```
@@ -78,7 +76,7 @@ flowchart TB
 | build Job | cluster, namespace `vat2-sim`, one pod per build | Clones one commit and builds the simulators. Up to `VAT_SIM_MAX_PARALLEL_BUILDS` (2) at once |
 | game Job | cluster, namespace `vat2-sim`, one pod per game | Plays one game headless and uploads the result. Up to `VAT_SIM_MAX_PARALLEL_GAMES` (4) at once |
 | SeaweedFS | cluster | Holds builds (`yabsl-sim/<build key>/`) and game results (`games/<game id>/`) |
-| GitHub | github.com | The code (solo-core, your forks, solo-ml) and the container images (ghcr.io) |
+| GitHub | github.com | The code (solo-core, your forks) and the container images (ghcr.io) |
 
 Builds and games go on **while nobody has the page open**. Every 5 seconds, the simulation
 worker records finished Jobs and starts waiting builds and games as soon as a slot is free.
@@ -95,12 +93,10 @@ sees a GitHub token, and only as a file, never in the Job's environment.
 ### Network
 
 The pods in `vat2-sim` cannot reach every host on the internet. git over `github.com`
-works, but `api.github.com` and PyPI do not. That is why:
-
-- the build fetches solo-ml with git, not through GitHub's API, and
-- the 3D game's Python packages (MuJoCo, onnxruntime, ...) are built into the
-  `sim-builder` image instead of being installed when a game starts (see
-  [3D games](games-3d.md#python-packages)).
+works, but `api.github.com` and PyPI do not. That is why the build fetches the code with
+git, and why the 3D game's Python packages (MuJoCo, onnxruntime, ...) are built into the
+`sim-builder` image instead of being installed when a game starts (see
+[3D games](games-3d.md#python-packages)).
 
 ## Images
 
