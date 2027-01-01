@@ -16,7 +16,7 @@ pages and what happens behind each button.
 | --- | --- |
 | [Log folders](log-folders.md) | How the folders with logs of real games are named |
 | [Simulator builds](builds.md) | Pick a commit, build its simulator, read the build log, rebuild |
-| [2D games](games-2d.md) | Play 2D games and batches, watch replays, try behaviors live in the browser |
+| [2D games](games-2d.md) | Play 2D games and batches, watch replays |
 | [3D games](games-3d.md) | Play a 3D game with the walking policy and one robot program per player, then watch the replay |
 | [Runs, logs and cleanup](runs.md) | Live logs, the run list, deleting old runs |
 
@@ -33,7 +33,7 @@ play, and keeps their results in **SeaweedFS**, an S3-compatible file store in t
 ```mermaid
 flowchart TB
     subgraph you["Your computer"]
-        browser["Browser<br/>React app, three.js,<br/>WebAssembly simulators"]
+        browser["Browser<br/>React app, three.js"]
     end
 
     subgraph github["GitHub"]
@@ -68,7 +68,7 @@ flowchart TB
 
 | Part | Runs where | What it does |
 | --- | --- | --- |
-| React app | your browser | All pages. It also plays replays and runs the live 2D game and the 3D field preview as WebAssembly, so these cost the cluster nothing |
+| React app | your browser | All pages. It also plays the replays, so these cost the cluster nothing |
 | `frontend` | cluster, a pod | nginx serves the React build and forwards `/api/` to the backend |
 | `backend` | cluster, a pod | Django. Lists commits from GitHub and GitLab, starts Jobs, follows them, serves results and logs |
 | simulation worker | cluster, a pod | Django too. Collects the results of finished Jobs and starts waiting builds and games |

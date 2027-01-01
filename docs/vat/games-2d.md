@@ -20,9 +20,7 @@ seeing are simulated simply.
 
 Both teams run in the simulator built from team 4's commit, so only the behaviors differ.
 
-Then there are two ways to play.
-
-## Play a game (in the cluster)
+## Play a game
 
 Pick the **game length** (1, 5 or 10 minutes of game time on the referee's clock), a
 **seed** and how many games.
@@ -62,35 +60,10 @@ The run page shows the field, the score, a timeline with goal marks, play/pause,
 stepping (← and →, with Shift for 30 frames, Space to pause). Click a robot to see its
 **decision trace**: which options and states of the behavior were active in that frame.
 
-## Watch live (in your browser)
+## Watch a game live
 
-**Watch live** runs the same simulator as **WebAssembly in your browser**. Nothing runs in
-the cluster. You can:
+The Visual Analytics Tool only shows replays. To watch a game while it plays, pause it or move
+the ball and robots, run the [2D simulator](../yabsl/tools.md#simulator) on your own computer.
 
-- play, pause, step and change the speed,
-- drag the ball or a robot,
-- click a robot to see what its behavior decides.
-
-It needs commits
-that have `tools/sim2d/wasm` (or `tools/yabsl-sim/wasm` from before the rename); for older
-ones the button is hidden.
-
-Every live game is recorded in the browser. When it ends it is **stored as a 2D run**, so it
-shows up in the list of runs and plays in the replay player like any other game; **Save as
-run** stores a game before its end. The run's results say that it was played live, whether
-it was stopped early and how many changes were made by hand (moved the ball or a robot), and
-the run page lists them, because such a game is no longer what the behaviors alone would
-have played. The live page also offers the
-game's replay file (`.replay.gz`) for download, to open in the 2D simulator's browser view (tab Replays).
-
-```mermaid
-flowchart LR
-    subgraph browser["Your browser"]
-        wasm["sim2d<br/>(WebAssembly)"]
-        ui["field and controls"]
-        ui <--> wasm
-    end
-    api["VAT backend"] -- "yabsl_sim_wasm.js / .wasm<br/>from SeaweedFS" --> wasm
-    api -- "behavior/*.yabsl<br/>from GitHub" --> ui
-    ui -- "recorded game<br/>(summary, frames)" --> api
-```
+Runs with *live game* in their name are from before January 2027, when this was possible in the
+browser here. Their replays still open, and the run page lists what was changed by hand.
