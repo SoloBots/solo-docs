@@ -53,6 +53,7 @@ robot from them, so a log in a folder with another name may not be found.
 | --- | --- | --- |
 | Event | `<first setup day>-<event>` | `2026-03-10-GO26` |
 | Half | `<date>_<time>_<team 1>_vs_<team 2>_half<1 or 2>` | `2026-03-11_11-50-00_Bit-Bots_vs_Berlin United_half1` |
+| Penalty shot | `<date>_<time>_<team 1>_vs_<team 2>_penalty<number>` | `2026-03-14_13-10-00_Berlin United_vs_R-ZWEI KICKERS_penalty1` |
 | Robot | `<player number>_<robot number>_<robot>_<yymmdd-hhmm>` | `1_33_Nao0022_260311-1125` |
 | Video | `<name of the half>_<field>_<camera>.mp4` | `..._half1_Field-C_PiCam.mp4` |
 
@@ -67,7 +68,11 @@ not `9-15-00` or `09-15`. Both halves of a game have the same date and time.
 | `-to` | The part of the half from when the game went on after a timeout. It is treated like another half |
 | `-to2` | The part after a second timeout in the same half |
 
-A penalty shootout is also treated as a half of its own.
+### Penalty shootout
+
+Every shot has its own folder, like a half, because the GameController goes through Ready, Set,
+Playing and Finished for each of them. The folders are numbered in the order of the shots of both
+teams: `_penalty1`, `_penalty2` and so on. Date and time are those of the game.
 
 ## Files
 
