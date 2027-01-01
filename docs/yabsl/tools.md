@@ -82,8 +82,8 @@ from the WSL window.
 
 The 2D simulator (`tools/sim2d`) is one Rust library compiled to **WebAssembly**. It
 runs the same everywhere: in the browser for live games, in Node for headless games and
-batches, and the same way in the [Visual Analytics Tool](../vat/games-2d.md) (Watch
-live in the browser, game Jobs in Node). The same behaviors and seed give the same game
+batches, and the same way in the game Jobs of the
+[Visual Analytics Tool](../vat/games-2d.md). The same behaviors and seed give the same game
 on your computer and in the cluster.
 
 ```sh

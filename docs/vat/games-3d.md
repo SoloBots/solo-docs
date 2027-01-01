@@ -10,17 +10,6 @@ in **MuJoCo**. Unlike the 2D simulator, every robot runs the **real robot progra
 robot. Only the input and output modules are swapped for the simulator. Walking comes from
 the **RL walking policy** that was promoted into solo-core's `models/rl-k1-walk`.
 
-On the 3D page there are two buttons for a ready [build](builds.md). They do very
-different things.
-
-| | Run a 3D game | Preview the field |
-| --- | --- | --- |
-| Runs where | in the cluster, as a game Job | in your browser (MuJoCo as WebAssembly) |
-| Robot code | `solo` with your behavior, one process per robot | none: the robots only stand or fall |
-| Walking policy, referee | yes | no |
-| You see | a **replay** once the game is over | the field live, while you look around |
-| Saved | yes, as a run with recording and logs | nothing |
-
 ## Run a 3D game
 
 Pick the **game length** (1, 2, 5 or 10 minutes of game time on the referee's clock) and
@@ -114,13 +103,6 @@ The run page also offers:
 - **Download recording**: the `.sim3d.gz` file,
 - **Robot logs**: `logs.tar.gz` with every robot's log, to read with solo-core's tools,
 - **Game log**: the Job's own output (see [Runs, logs and cleanup](runs.md)).
-
-## Preview the field
-
-**Preview the field** loads the build's `scene3d.xml` and runs MuJoCo as WebAssembly in your
-browser. The robots run no code, so they only stand or fall. It is for looking at the field
-and the scene: drag to turn the view, right-drag to move it, scroll to zoom, double-click the
-grass to put the ball there. It costs the cluster nothing and saves nothing.
 
 ## Python packages
 
