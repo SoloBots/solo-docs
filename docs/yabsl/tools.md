@@ -13,7 +13,7 @@ and on the robot.
 | `yabslc` | `src/bin/yabslc.rs` | compiles `behavior/**/*.yabsl` into `config/behavior.ybc` |
 | debug server | port 5401 on the robot | `behavior:reload`, `behavior:agent <name>` |
 | YABSL editor | `tools/yabsl-editor` | editing with live errors, completion and graphs |
-| 2D simulator (sim2d) | `tools/sim2d` | 2D games of two teams in a window or the browser, hot reload, replays, game API |
+| 2D simulator (sim2d) | `tools/sim2d` | 2D games of two teams, live in the browser (hot reload, replays) or headless in Node |
 | `print_behavior.py` | `tools/print_behavior.py` | prints the behavior's decisions from a robot log |
 
 ## Changing the behavior on a robot
@@ -100,8 +100,8 @@ SIM2D_TEAM99=../../../../other/behavior npm run dev   # team 99 plays another fo
 node tools/sim2d/node/play.mjs behavior ../other/behavior --games 20 --seconds 300
 ```
 
-A 2D game of two teams of three robots on an HSL KidSize field. Each robot runs its
-team's behavior with the real engine at 30 frames per second. It tests decisions, not
+A 2D game of two teams of three robots on the field that the robot config chooses
+(`config/general/field.toml`). Each robot runs its team's behavior with the real engine at 30 frames per second. It tests decisions, not
 motions or perception: robots are circles that walk at the requested speed and see
 perfectly within 6 m and ±60°.
 
@@ -110,16 +110,16 @@ perfectly within 6 m and ±60°.
 - **Debugging:** click a robot to see its `BehaviorTrace` for the last frame: options
   and states, every `if` with its result, inputs read and outputs written.
 - **Situations:** pause, step frame by frame, run up to 8× faster, drag the ball or a
-  robot, let a robot fall.
+  robot.
 - **Replays:** "Save replay" saves the game so far; the tab Replays opens replay files,
   also those of `node/play.mjs` (`game.replay.gz`) and of the Visual Analytics Tool.
 - **Kicking:** `MOTION_TYPE_KICK` with `kick_direction` works only in the simulator so
   far; the robot stands instead.
 
-`node/play.mjs` writes each game like a game Job of the Visual Analytics Tool:
-`summary.json`, `frames/<n>.json.gz` and `game.replay.gz`, and prints team 4's record
-for a batch. A 10 minute game takes about 20 s. See `tools/sim2d/README.md` for the
-options and the WebAssembly API.
+**Play a game** in the Visual Analytics Tool runs the same `node/play.mjs` in the cluster.
+It writes `summary.json`, `frames/<n>.json.gz` and `game.replay.gz` for each game, and
+prints team 4's record for a batch. A 10 minute game takes about 20 s. See
+`tools/sim2d/README.md` for the options and the WebAssembly API.
 
 ## Reading the behavior from logs
 
